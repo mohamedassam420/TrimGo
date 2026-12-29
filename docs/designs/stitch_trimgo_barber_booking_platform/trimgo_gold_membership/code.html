@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrimGo — Gold Membership</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#0D0D0F',
+        'charcoal': '#1A1D24',
+        'gold': '#D4A747',
+        'gold-soft': '#EFC05D',
+        'gold-muted': '#977112',
+        'gold-container': '#402D00',
+        'cream': '#F7F1E3',
+        'cream-muted': '#D2C5B1',
+        'success': '#2E9E5B',
+        'on-success': '#00210D',
+        'success-container': '#00391A',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#68000C',
+        'primary': '#D4A747',
+        'on-primary': '#0D0D0F',
+        'light-surface': '#F7F1E3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#EFE1CC',
+        'light-on-surface': '#0D0D0F',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D2C5B1',
+        'dark-surface': '#0D0D0F',
+        'dark-surface-container': '#1A1D24',
+        'dark-surface-container-high': '#2D3038',
+        'dark-on-surface': '#F7F1E3',
+        'dark-on-surface-variant': '#A9ABB4',
+        'dark-outline': '#74777F',
+        'dark-outline-variant': '#2D3038',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '200ms',
+        'card-lift': '250ms',
+        'icon-turn': '320ms',
+        'celebrate': '380ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'card-lift': '0ms',
+        'icon-turn': '0ms',
+        'celebrate': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'icon-turn': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'celebrate': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .flip-stage { perspective: 1000px; }
+    .flip-card {
+      transform-style: preserve-3d;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    html[data-reduce-motion="true"] .flip-card {
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flip-card { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased pb-24">
+  <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+        </span>
+        <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">TrimGo Gold</h1>
+      </div>
+      <button id="flipHintBtn" type="button" class="rounded-full bg-dark-surface-container border border-dark-outline-variant px-3 py-1 font-label text-label-sm text-primary">
+        Tap Card to Flip
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-page-margin pt-gutter-md flex flex-col gap-section">
+    <!-- 3D Flippable Gold Membership Card -->
+    <section class="flip-stage">
+      <div id="goldCard" role="button" tabindex="0" aria-label="Flip Gold Membership Card" class="flip-card relative w-full h-52 cursor-pointer">
+        <!-- Front Face -->
+        <div class="flip-face absolute inset-0 rounded-lg bg-primary text-on-primary p-5 flex flex-col justify-between shadow-2xl border border-gold-soft">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">content_cut</span>
+              <span class="font-headline text-headline-md" data-design-text-token="headline-md">TRIMGO GOLD</span>
+            </div>
+            <span class="rounded-full bg-on-primary text-primary px-3 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">ACTIVE</span>
+          </div>
+          <div>
+            <span class="font-label text-label-sm block opacity-80" data-design-text-token="label-sm">MEMBER • PUDUCHERRY</span>
+            <span class="font-title text-title-md" data-design-text-token="title-md">Karthik Narayanan</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-on-primary/20">
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">ID: TG-GLD-4092</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tap to view pass →</span>
+          </div>
+        </div>
+
+        <!-- Back Face -->
+        <div id="cardBack" hidden class="flip-face flip-back absolute inset-0 rounded-lg bg-dark-surface-container border-2 border-primary p-5 flex flex-col justify-between shadow-2xl">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">PRIORITY DOORSTEP PASS</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Valid thru Dec 2027</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-md bg-cream text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-display-lg" aria-hidden="true">qr_code_2</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant flex-1" data-design-text-token="body-sm">
+              Zero doorstep travel fees, priority peak-hour slots, and 2x grooming reward points across Puducherry.
+            </p>
+          </div>
+          <span class="font-label text-label-sm text-primary text-right" data-design-text-token="label-sm">Tap to flip back</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gold Benefits -->
+    <section class="flex flex-col gap-3">
+      <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Included Benefits</h2>
+      <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">local_shipping</span>
+          <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">₹0 Doorstep Travel Fee on every booking</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">bolt</span>
+          <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Priority White Town &amp; Heritage Town slots</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">redeem</span>
+          <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Refer a friend with <strong class="text-primary">PONDY100</strong> for ₹100 off</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Reference Bottom Navigation -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container border-t border-dark-outline-variant">
+    <div class="max-w-md mx-auto grid grid-cols-4 py-2">
+      <a href="../customer-home/CustomerHome.html" class="flex flex-col items-center gap-0.5 py-1 text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../my-bookings/MyBookings.html" class="flex flex-col items-center gap-0.5 py-1 text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Bookings</span>
+      </a>
+      <a href="../booking-tracking/BookingTracking.html" class="flex flex-col items-center gap-0.5 py-1 text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Alerts</span>
+      </a>
+      <a href="../membership/Membership.html" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const card = document.getElementById('goldCard');
+    const cardFront = card.querySelector('.flip-face:not(.flip-back)');
+    const cardBack = document.getElementById('cardBack');
+    const toggleFlip = () => {
+      const flipped = card.classList.toggle('is-flipped');
+      cardFront.hidden = flipped;
+      cardBack.hidden = !flipped;
+    };
+    card.addEventListener('click', toggleFlip);
+    document.getElementById('flipHintBtn').addEventListener('click', toggleFlip);
+  </script>
+
+
+</body></html>

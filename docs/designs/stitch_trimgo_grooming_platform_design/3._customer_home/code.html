@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrimGo — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#D4A747',
+        'on-gold': '#0D0D0F',
+        'gold-soft': '#261900',
+        'gold-tint': '#FFEFD6',
+        'obsidian': '#0D0D0F',
+        'charcoal': '#1A1D24',
+        'charcoal-elevated': '#2D3038',
+        'cream': '#F7F1E3',
+        'pure-white': '#FFFFFF',
+        'success': '#2E9E5B',
+        'on-success': '#0D0D0F',
+        'success-container': '#00391A',
+        'on-success-container': '#8DF9AC',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'light-primary': '#D4A747',
+        'light-on-primary': '#0D0D0F',
+        'light-surface': '#F7F1E3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#EFE1CC',
+        'light-on-surface': '#0D0D0F',
+        'light-on-surface-muted': '#4E4637',
+        'light-outline': '#D2C5B1',
+        'light-outline-subtle': '#EFE1CC',
+        'dark-primary': '#D4A747',
+        'dark-on-primary': '#0D0D0F',
+        'dark-surface': '#0D0D0F',
+        'dark-surface-container': '#1A1D24',
+        'dark-surface-container-high': '#2D3038',
+        'dark-on-surface': '#F7F1E3',
+        'dark-on-surface-muted': '#A9ABB4',
+        'dark-outline': '#44474F',
+        'dark-outline-subtle': '#2D3038',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-dark-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Header: Location Switcher & Notification -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-dark-outline-subtle">
+      <button type="button" onclick="toggleAddressMode()" class="min-h-touch-target flex items-center gap-gutter-sm text-left">
+        <span class="w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-subtle flex items-center justify-center text-gold">
+          <span id="loc-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        </span>
+        <div>
+          <div class="flex items-center gap-1">
+            <span id="loc-label" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Home · White Town</span>
+            <span class="material-symbols-outlined text-gold text-title-md" aria-hidden="true">expand_more</span>
+          </div>
+          <span id="loc-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted block">14 Rue Romain Rolland, Puducherry</span>
+        </div>
+      </button>
+
+      <a href="../booking-confirmation/BookingConfirmation.html" aria-label="Notifications" class="relative w-touch-target h-touch-target rounded-full bg-dark-surface-container border border-dark-outline-subtle flex items-center justify-center text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-gold text-on-gold font-label text-label-sm tabular-nums">
+          <span data-design-text-token="label-sm">2</span>
+        </span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Hero Book Now Card -->
+      <section class="rounded-lg bg-dark-surface-container border border-dark-outline-subtle overflow-hidden">
+        <img src="images/image_1.png" alt="TrimGo premium grooming kit" class="w-full h-40 object-cover">
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">PUDUCHERRY · ZERO WAIT</span>
+            <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface text-balance">
+              Master Barbers at Your Doorstep
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">
+              Verified stylists arriving in 30 mins with sanitized tools.
+            </p>
+          </div>
+          <a href="../barber-selection/BarberSelection.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch-target w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-gold text-on-gold font-headline text-label-lg hover:bg-gold-tint">
+            <span data-design-text-token="label-lg">Book Now</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Services Grid (6 requested categories) -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Services</h2>
+          <a href="../barber-selection/BarberSelection.html" data-design-text-token="label-md" class="font-label text-label-md text-gold">View all</a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <a href="../barber-selection/BarberSelection.html" class="min-h-touch-target rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center hover:border-gold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">content_cut</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Haircut</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted tabular-nums">₹399</span>
+          </a>
+
+          <a href="../barber-selection/BarberSelection.html" class="min-h-touch-target rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center hover:border-gold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">face_retouching_natural</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Beard Trim</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted tabular-nums">₹249</span>
+          </a>
+
+          <a href="../barber-selection/BarberSelection.html" class="min-h-touch-target rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center hover:border-gold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Shave</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted tabular-nums">₹299</span>
+          </a>
+
+          <a href="../barber-selection/BarberSelection.html" class="min-h-touch-target rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center hover:border-gold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">clean_hands</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Facial</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted tabular-nums">₹599</span>
+          </a>
+
+          <a href="../barber-selection/BarberSelection.html" class="min-h-touch-target rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center hover:border-gold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Packages</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted tabular-nums">₹799</span>
+          </a>
+
+          <a href="../barber-selection/BarberSelection.html" class="min-h-touch-target rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center hover:border-gold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">More</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">All care</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Top Verified Barbers Nearby -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Verified Near You</h2>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm">3 Online</span>
+          </span>
+        </div>
+
+        <a href="../barber-selection/BarberSelection.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-lg flex items-center gap-gutter-md hover:border-gold transition-colors duration-state-change">
+          <img src="images/image_2.png" alt="Karthik Sundaram" class="w-16 h-16 rounded-full object-cover border border-gold">
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Karthik Sundaram</h3>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-gold tabular-nums">4.9 ★</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">Master Stylist · 7 yrs · 1.2 km away</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container mt-1">Next slot: Today, 4:30 PM</p>
+          </div>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-dark-surface-container border-t border-dark-outline-subtle px-gutter-md py-gutter-xs grid grid-cols-4 z-20">
+      <a href="../customer-home/CustomerHome.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-gold">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../booking-confirmation/BookingConfirmation.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-dark-on-surface-muted hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Bookings</span>
+      </a>
+      <a href="../booking-confirmation/BookingConfirmation.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-dark-on-surface-muted hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+      </a>
+      <a href="../customer-login/CustomerLogin.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-dark-on-surface-muted hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    var isHome = true;
+    function toggleAddressMode() {
+      isHome = !isHome;
+      document.getElementById('loc-icon').textContent = isHome ? 'home' : 'apartment';
+      document.getElementById('loc-label').textContent = isHome ? 'Home · White Town' : 'Office · Anna Nagar';
+      document.getElementById('loc-sub').textContent = isHome ? '14 Rue Romain Rolland, Puducherry' : '42 Kamaraj Salai, Puducherry';
+    }
+  </script>
+
+
+</body></html>

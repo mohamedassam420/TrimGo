@@ -1,0 +1,7 @@
+-- =============================================================================
+-- TrimGo (Puducherry) — Phase 2 Deferred Schema Blueprint (NOT APPLIED)
+-- =============================================================================
+-- Deferred until Phase 2 (Growth) is approved:
+--   reviews     : ratings & reviews after completed bookings
+--   memberships : monthly & yearly plans, member discounts, priority booking
+--   rewards     : referral & loyalty points, birthday offers

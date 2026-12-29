@@ -1,0 +1,63 @@
+name: TrimGo CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check backend & web scripts
+        run: |
+          node --check backend/crypto.js
+          node --check backend/env.js
+          node --check backend/store.js
+          node --check backend/supabase_client.js
+          node --check backend/adapters.js
+          node --check backend/service.js
+          node --check backend/router.js
+          node --check scripts/preview-server.js
+      - name: Run Phase 1 backend smoke tests
+        run: node backend/smoke_test.js
+
+  admin-next-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/admin_web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm run build
+
+  flutter-apks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [customer_app, barber_app]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.27.x"
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trimgo-${{ matrix.app }}-apk
+          path: apps/${{ matrix.app }}/build/app/outputs/flutter-apk/app-release.apk

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrimGo — Master Barbers at Your Doorstep | Puducherry</title>
+  <link rel="icon" type="image/jpeg" href="/assets/trimgo-logo.jpg" />
+  <link rel="apple-touch-icon" href="/assets/trimgo-logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark brand-mark-img">
+          <img src="/assets/trimgo-logo.jpg" alt="TrimGo — Grooming at Your Doorstep" />
+        </span>
+        <div>
+          <div class="brand-name">TrimGo</div>
+          <div class="brand-city">Puducherry</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#barbers">Barbers</a>
+        <a href="#booking">Book Now</a>
+        <a href="/barber">Barber App</a>
+        <a href="/admin">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="location-pill" type="button" class="location-pill" title="Switch saved Puducherry address">
+          <span class="material-symbols-outlined" style="color:var(--gold);font-size:18px;">location_on</span>
+          <span id="nav-location-text" class="loc-text">Home · White Town</span>
+          <span class="material-symbols-outlined" style="font-size:16px;color:var(--muted);">swap_horiz</span>
+        </button>
+
+        <button id="notif-btn" type="button" class="icon-btn" aria-label="Notifications">
+          <span class="material-symbols-outlined" style="font-size:20px;">notifications</span>
+          <span id="notif-count" class="notif-badge">2</span>
+        </button>
+
+        <div class="auth-menu-wrap">
+          <a id="auth-btn" href="/" class="btn btn-gold btn-sm">Sign In</a>
+          <div id="user-dropdown" class="user-dropdown" hidden>
+            <div class="user-dd-head">
+              <strong id="dd-name">User</strong>
+              <span id="dd-role" class="save-badge">CUSTOMER</span>
+            </div>
+            <a href="/barber" class="dd-item"><span class="material-symbols-outlined">content_cut</span>Barber Dashboard</a>
+            <a href="/admin" class="dd-item"><span class="material-symbols-outlined">admin_panel_settings</span>Admin Portal</a>
+            <a href="/" class="dd-item"><span class="material-symbols-outlined">manage_accounts</span>Switch Account</a>
+            <button id="dd-logout-btn" type="button" class="dd-item"><span class="material-symbols-outlined">logout</span>Logout</button>
+            <button id="dd-delete-btn" type="button" class="dd-item danger"><span class="material-symbols-outlined">delete_forever</span>Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero with Interactive 3D Animation -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span class="live-dot"></span>Now Live in Puducherry · Home &amp; Office</span>
+          <h1>Premium Grooming.<br />Zero Wait.</h1>
+          <p class="lead">
+            Skip salon queues from White Town to Lawspet. Book ID-verified master barbers to your doorstep with sanitized single-use hygiene kits, upfront pricing, and live tracking.
+          </p>
+          <div class="hero-ctas">
+            <a href="#booking" class="btn btn-gold">
+              <span>Book a Barber</span>
+              <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+            </a>
+            <a href="#services" class="btn btn-ghost">Explore Services</a>
+            <button type="button" class="btn btn-ghost" data-open-ai="Recommend a haircut for Puducherry weather" style="border-color:rgba(212,167,71,0.55);color:var(--gold-bright);">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--gold);">auto_awesome</span>
+              <span>Ask TrimGo AI</span>
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip tilt-card">
+              <strong>3 Online</strong>
+              <span>Verified near you</span>
+            </div>
+            <div class="stat-chip tilt-card">
+              <strong>30 mins</strong>
+              <span>Avg arrival time</span>
+            </div>
+            <div class="stat-chip tilt-card">
+              <strong>₹49 Flat</strong>
+              <span>Doorstep travel fee</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D WebGL Stage -->
+        <div class="stage-3d" aria-label="Interactive 3D TrimGo Barber Studio">
+          <canvas id="hero-3d-canvas"></canvas>
+
+          <!-- Graceful CSS 3D fallback if WebGL / CDN unavailable -->
+          <div id="css-3d-fallback" class="css-3d-fallback" hidden>
+            <div class="pole-scene">
+              <div class="pole-orb"></div>
+              <div class="pole-cap"></div>
+              <div class="pole-glass"><div class="pole-stripes"></div></div>
+              <div class="pole-cap"></div>
+            </div>
+          </div>
+
+          <div class="floating-badge">
+            <img src="/stitch_trimgo_grooming_platform_design/3._customer_home/images/image_2.png" alt="Karthik Sundaram" />
+            <div>
+              <strong>Karthik Sundaram · 4.9 ★</strong>
+              <small>Online · Next slot 4:30 PM</small>
+            </div>
+          </div>
+
+          <div class="stage-hud">
+            <div class="stage-hud-top">
+              <span class="hud-pill"><span class="live-dot"></span>Live 3D Studio · Real Macro</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button type="button" class="hud-pill" data-open-ai="" style="cursor:pointer;border:1px solid rgba(212,167,71,0.55);background:rgba(212,167,71,0.18);color:var(--gold-bright);font-weight:600;" title="Open TrimGo AI Assistant">
+                  <span class="material-symbols-outlined" style="font-size:14px;color:var(--gold);">auto_awesome</span>
+                  <span>Ask AI</span>
+                </button>
+                <button type="button" id="toggle-3d-motion" class="hud-pill" style="cursor:pointer;border:1px solid rgba(212,167,71,0.35);background:rgba(13,13,15,0.72);color:var(--cream);" title="Toggle reduce motion">
+                  <span class="material-symbols-outlined" style="font-size:14px;color:var(--gold);">motion_photos_on</span>
+                  <span>Motion: On</span>
+                </button>
+              </div>
+            </div>
+            <div class="stage-hud-bottom">
+              <div class="cam-pills" role="group" aria-label="3D real studio views">
+                <button type="button" class="cam-btn active" data-cam-preset="auto">Auto Tour</button>
+                <button type="button" class="cam-btn" data-cam-preset="clipper">Pro Clipper</button>
+                <button type="button" class="cam-btn" data-cam-preset="kit">Grooming Kit</button>
+                <button type="button" class="cam-btn" data-cam-preset="chair">Studio Chair</button>
+              </div>
+              <span class="hud-pill" style="color:var(--gold-bright);font-weight:600;">Puducherry</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <div class="container">
+      <div class="trust-strip">
+        <div class="trust-item tilt-card">
+          <span class="material-symbols-outlined">verified_user</span>
+          <div><strong>ID-Verified Barbers</strong><span>Only admin-approved stylists appear</span></div>
+        </div>
+        <div class="trust-item tilt-card">
+          <span class="material-symbols-outlined">sanitizer</span>
+          <div><strong>Single-Use Hygiene Kit</strong><span>Fresh blades &amp; sanitized tools every visit</span></div>
+        </div>
+        <div class="trust-item tilt-card">
+          <span class="material-symbols-outlined">event_available</span>
+          <div><strong>No Double-Booking</strong><span>15-min travel buffer locked per slot</span></div>
+        </div>
+        <div class="trust-item tilt-card">
+          <span class="material-symbols-outlined">receipt_long</span>
+          <div><strong>Full Upfront Price</strong><span>Zero surprises before confirmation</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services & Packages -->
+    <section id="services" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Services &amp; Packages</h2>
+            <p>Select any grooming service or combo package to pre-fill your booking.</p>
+          </div>
+          <div id="service-filters" class="chips"></div>
+        </div>
+        <div id="services-grid" class="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3D Barber Chair & Hygiene Showcase -->
+    <section id="showcase-3d" class="block">
+      <div class="container showcase-grid">
+        <div class="chair-stage-3d" aria-label="Interactive 3D Luxury Barber Chair">
+          <canvas id="chair-3d-canvas"></canvas>
+          <div class="chair-hud">
+            <span class="hud-pill"><span class="live-dot"></span>3D Barber Chair · Drag 360°</span>
+            <span class="hud-pill" style="color:var(--gold-bright);font-weight:600;">Recline Animated</span>
+          </div>
+        </div>
+        <div class="showcase-copy">
+          <span class="eyebrow"><span class="material-symbols-outlined" style="font-size:14px;">view_in_ar</span>Studio-Grade Setup At Home</span>
+          <h2 style="margin:0 0 12px;font-size:clamp(26px,3.2vw,38px);line-height:1.15;">Salon Precision.<br />Delivered to Your Door.</h2>
+          <p style="margin:0 0 22px;color:var(--muted);line-height:1.65;">Every TrimGo master barber arrives in Puducherry with hospital-grade sanitized tools, single-use blades, disposable cape, and zero-mess cleanup.</p>
+          <div class="hygiene-list">
+            <div class="hygiene-item"><span class="material-symbols-outlined">check_circle</span>Sealed single-use blade &amp; neck strip opened in front of you</div>
+            <div class="hygiene-item"><span class="material-symbols-outlined">check_circle</span>Clippers &amp; steel shears UV/alcohol disinfected every visit</div>
+            <div class="hygiene-item"><span class="material-symbols-outlined">check_circle</span>Zero-mess floor sheet &amp; full post-groom cleanup</div>
+            <div class="hygiene-item"><span class="material-symbols-outlined">check_circle</span>All barbers ID-verified &amp; signed Hygiene Pledge (2026-v1)</div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+            <a href="#booking" class="btn btn-gold">Book Verified Barber</a>
+            <a href="/login" class="btn btn-ghost">Customer / Barber Login</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Barbers -->
+    <section id="barbers" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Verified Barbers Near You</h2>
+            <p>Only background-verified, admin-approved barbers across Puducherry are listed.</p>
+          </div>
+          <span class="tag-verified" style="padding:7px 14px;font-size:12px;"><span class="live-dot"></span>3 Barbers Online</span>
+        </div>
+        <div id="barbers-grid" class="barbers-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Booking & 3D Flip Receipt -->
+    <section id="booking" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Book Your Doorstep Appointment</h2>
+            <p>Transparent pricing locked before confirmation. Pay via UPI, card, wallet, or cash.</p>
+          </div>
+        </div>
+
+        <div class="booking-grid">
+          <div class="panel">
+            <div class="sub-step">
+              <div class="sub-label"><span>1. Select Date</span><span>Advance booking up to 30 days</span></div>
+              <div id="date-picker" class="date-grid"></div>
+            </div>
+
+            <div class="sub-step">
+              <div class="sub-label"><span>2. Available Time Slots</span><span>Includes 15m travel buffer</span></div>
+              <div id="slot-picker" class="slot-grid"></div>
+            </div>
+
+            <div class="sub-step">
+              <div class="sub-label"><span>3. Service Location</span><span>Puducherry</span></div>
+              <div id="address-picker" class="pay-list"></div>
+            </div>
+
+            <div class="sub-step">
+              <div class="sub-label"><span>4. Payment Method</span><span>No card data stored</span></div>
+              <div id="payment-picker" class="pay-list"></div>
+            </div>
+          </div>
+
+          <!-- Right Sticky 3D Flip Summary / Digital Receipt Card -->
+          <div class="summary-sticky">
+            <div id="flip-card" class="flip-container">
+              <div class="flip-inner">
+                <!-- Front: Upfront Price Summary -->
+                <div class="flip-face">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                    <h3 style="margin:0;font-size:18px;">Price Summary</h3>
+                    <button id="flip-to-receipt-btn" type="button" class="chip" style="padding:5px 11px;font-size:11px;">3D Flip Receipt ↻</button>
+                  </div>
+                  <div style="padding:12px;border-radius:14px;background:var(--obsidian);border:1px solid var(--outline);margin-bottom:16px;">
+                    <strong id="sum-service-name" style="display:block;font-size:15px;">Executive Haircut</strong>
+                    <small id="sum-barber-line" style="color:var(--gold);display:block;margin-top:3px;">with Karthik Sundaram</small>
+                    <small id="sum-addr-line" style="color:var(--muted);display:block;margin-top:4px;"></small>
+                  </div>
+                  <div class="row-kv muted"><span id="sum-item-label">Executive Haircut</span><span id="sum-item-price">₹499</span></div>
+                  <div class="row-kv muted"><span>Single-use Hygiene Kit</span><span style="color:var(--success-fg);font-weight:600;">Free</span></div>
+                  <div class="row-kv muted"><span>Doorstep Travel Fee</span><span id="sum-travel-price">₹49</span></div>
+                  <div class="row-kv total"><span>Total Payable</span><span id="sum-total-price" class="amt">₹548</span></div>
+                  <button id="confirm-book-btn" type="button" class="btn btn-gold btn-block" style="margin-top:16px;">Confirm &amp; Pay ₹548</button>
+                  <p style="margin:10px 0 0;font-size:11px;color:var(--muted);text-align:center;">Free cancel ≥ 2 hrs prior · 50% late refund · 0% once on the way.</p>
+                </div>
+
+                <!-- Back: 3D Digital Receipt -->
+                <div class="flip-face flip-back">
+                  <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <span class="brand-mark brand-mark-img" style="width:52px;height:36px;flex-shrink:0;">
+                          <img src="/assets/trimgo-logo.jpg" alt="TrimGo Logo" />
+                        </span>
+                        <div>
+                          <span style="font-size:11px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Digital Receipt</span>
+                          <h3 id="receipt-code" style="margin:2px 0 0;font-size:16px;">Receipt #TG-INV-2026-1043</h3>
+                        </div>
+                      </div>
+                      <span id="receipt-method" class="save-badge">UPI</span>
+                    </div>
+                    <div style="padding:14px;border-radius:14px;background:var(--obsidian);border:1px solid var(--gold-border);margin-bottom:14px;">
+                      <div id="receipt-booking-id" style="font-weight:700;color:var(--gold-bright);margin-bottom:4px;">Booking #TG-PY-1043</div>
+                      <div id="receipt-barber" style="font-size:13px;color:var(--cream);">Karthik Sundaram (ID Verified)</div>
+                      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Puducherry, India · TrimGo Platform</div>
+                    </div>
+                    <div class="row-kv muted"><span id="receipt-service">Service + Travel</span><span id="receipt-total" style="color:var(--gold-bright);font-weight:700;">₹548</span></div>
+                    <div class="row-kv muted"><span>Hygiene Kit</span><span style="color:var(--success-fg);">Included</span></div>
+                  </div>
+                  <button id="flip-to-summary-btn" type="button" class="btn btn-ghost btn-block" style="margin-top:16px;">↺ Back to Summary</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Booking Confirmation & Tracking Simulator -->
+        <div id="live-tracker" class="tracker-card" hidden>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <span style="font-size:12px;color:var(--success-fg);font-weight:700;">BOOKING ACTIVE · <span id="trk-code">#TG-PY-1043</span></span>
+              <h3 id="trk-subtitle" style="margin:4px 0 0;font-size:18px;"></h3>
+            </div>
+            <span id="trk-status-pill" class="hud-pill" style="color:var(--gold-bright);font-weight:700;">REQUESTED</span>
+          </div>
+
+          <div id="trk-steps" class="status-steps"></div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--cream);">
+              <span class="material-symbols-outlined" style="color:var(--gold);">near_me</span>
+              <span id="trk-eta">Waiting for barber confirmation</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="trk-advance-btn" type="button" class="btn btn-gold btn-sm">Simulate Next Status</button>
+              <button id="trk-cancel-btn" type="button" class="btn btn-ghost btn-sm" style="color:var(--error-fg);border-color:rgba(214,69,69,0.5);">Cancel Booking</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How TrimGo Works</h2>
+            <p>Built for Puducherry homes and offices in three effortless steps.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="how-card tilt-card">
+            <div class="how-num">1</div>
+            <h3 style="margin:0 0 8px;">Pick Service &amp; Verified Barber</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.55;">Browse transparent pricing, choose an ID-verified barber near your area, and lock an available slot with built-in travel buffer.</p>
+          </div>
+          <div class="how-card tilt-card">
+            <div class="how-num">2</div>
+            <h3 style="margin:0 0 8px;">Track Arrival Live</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.55;">See real-time status from <em>accepted</em> to <em>on the way</em>. Location sharing is active only while your appointment is underway.</p>
+          </div>
+          <div class="how-card tilt-card">
+            <div class="how-num">3</div>
+            <h3 style="margin:0 0 8px;">Sanitized Grooming &amp; Receipt</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.55;">Every visit opens a fresh hygiene kit. Pay seamlessly via UPI, card, wallet, or cash and keep your instant digital receipt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-mark brand-mark-img" style="width:56px;height:40px;flex-shrink:0;">
+          <img src="/assets/trimgo-logo.jpg" alt="TrimGo Logo" />
+        </span>
+        <div>© 2026 TrimGo · Puducherry, India · Verified doorstep grooming.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/login">Login Portal</a>
+        <a href="/designs">Approved Stitch Prototype</a>
+        <a href="/docs/database/SCHEMA.md" target="_blank" rel="noopener">Database Schema (Step 1)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login +91 OTP Modal -->
+  <div id="login-modal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="brand-mark brand-mark-img" style="width:52px;height:36px;flex-shrink:0;">
+            <img src="/assets/trimgo-logo.jpg" alt="TrimGo Logo" />
+          </span>
+          <h3 style="margin:0;">Customer Sign In</h3>
+        </div>
+        <button id="close-login" type="button" class="icon-btn" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+
+      <div id="login-step-phone">
+        <p style="color:var(--muted);font-size:13px;margin:0 0 14px;">Enter your +91 mobile number. OTP expires in 5 minutes with a 30-second resend wait.</p>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <div class="input" style="width:72px;text-align:center;color:var(--gold);font-weight:700;">+91</div>
+          <input id="phone-input" class="input" type="tel" maxlength="10" value="9842311045" placeholder="9842311045" />
+        </div>
+        <button id="send-otp-btn" type="button" class="btn btn-gold btn-block">Send OTP</button>
+        <div style="text-align:center;color:var(--muted);font-size:12px;margin:12px 0;">or</div>
+        <button id="google-signin-btn" type="button" class="btn btn-ghost btn-block">Continue with Google</button>
+      </div>
+
+      <div id="login-step-otp" hidden>
+        <p style="color:var(--muted);font-size:13px;margin:0;">Enter the 6-digit code sent to <strong id="otp-phone-lbl" style="color:var(--cream);"></strong>.</p>
+        <div class="otp-grid">
+          <input class="otp-box" maxlength="1" value="4" />
+          <input class="otp-box" maxlength="1" value="8" />
+          <input class="otp-box" maxlength="1" value="2" />
+          <input class="otp-box" maxlength="1" value="9" />
+          <input class="otp-box" maxlength="1" value="1" />
+          <input class="otp-box" maxlength="1" value="6" />
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:12px;">
+          <span id="otp-expiry">Expires in 05:00</span>
+          <button id="resend-otp-btn" type="button" class="chip" style="padding:4px 10px;font-size:11px;" disabled>Resend in 30s</button>
+        </div>
+        <div id="otp-error" style="color:var(--error-fg);background:var(--error-bg);padding:8px 12px;border-radius:10px;font-size:12px;margin-bottom:12px;" hidden></div>
+        <button id="verify-otp-btn" type="button" class="btn btn-gold btn-block">Verify &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div id="notif-modal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h3 style="margin:0;">Notifications</h3>
+        <button id="close-notif" type="button" class="icon-btn" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="notif-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- Three.js for procedural 3D PBR hero scene (automatic CSS 3D fallback if unavailable) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="/api.js"></script>
+  <script src="/data.js"></script>
+  <script src="/scene3d.js"></script>
+  <script src="/app.js"></script>
+  <script src="/chatbot.js"></script>
+</body>
+</html>

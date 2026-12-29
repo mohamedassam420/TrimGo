@@ -1,0 +1,10 @@
+services:
+  trimgo-api-web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "4173:4173"
+    env_file:
+      - ../backend/.env
+    restart: unless-stopped

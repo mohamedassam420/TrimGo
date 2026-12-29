@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrimGo — Payment</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#0D0D0F',
+        'charcoal': '#1A1D24',
+        'gold': '#D4A747',
+        'gold-soft': '#EFC05D',
+        'gold-muted': '#977112',
+        'gold-container': '#402D00',
+        'cream': '#F7F1E3',
+        'cream-muted': '#D2C5B1',
+        'success': '#2E9E5B',
+        'on-success': '#00210D',
+        'success-container': '#00391A',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#68000C',
+        'primary': '#D4A747',
+        'on-primary': '#0D0D0F',
+        'light-surface': '#F7F1E3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#EFE1CC',
+        'light-on-surface': '#0D0D0F',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D2C5B1',
+        'dark-surface': '#0D0D0F',
+        'dark-surface-container': '#1A1D24',
+        'dark-surface-container-high': '#2D3038',
+        'dark-on-surface': '#F7F1E3',
+        'dark-on-surface-variant': '#A9ABB4',
+        'dark-outline': '#74777F',
+        'dark-outline-variant': '#2D3038',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '200ms',
+        'card-lift': '250ms',
+        'icon-turn': '320ms',
+        'celebrate': '380ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'card-lift': '0ms',
+        'icon-turn': '0ms',
+        'celebrate': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'icon-turn': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'celebrate': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes checkPop3d {
+      0% { transform: scale(0.4) rotateY(-90deg); opacity: 0; }
+      70% { transform: scale(1.08) rotateY(10deg); opacity: 1; }
+      100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+    }
+    @keyframes particleBurst {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0; }
+    }
+    .check-3d-pop { animation: checkPop3d 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .gold-particle { animation: particleBurst 400ms ease-out forwards; }
+    html[data-reduce-motion="true"] .check-3d-pop,
+    html[data-reduce-motion="true"] .gold-particle {
+      animation: none;
+      transform: none;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased pb-28">
+  <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+      <a href="../barber-slot-selection/BarberSlotSelection.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Slot Selection" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Checkout</h1>
+      <span class="w-10"></span>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-page-margin pt-gutter-md flex flex-col gap-section">
+    <!-- Booking summary card -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 shadow-xl flex flex-col gap-3">
+      <header class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="images/image_1.png" alt="Arjun Sundaram" class="w-12 h-12 rounded-md object-cover border border-primary">
+          <div>
+            <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Signature Fade &amp; Beard</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Arjun Sundaram • Today, 6:15 PM</p>
+          </div>
+        </div>
+      </header>
+      <div class="border-t border-dark-outline-variant pt-3 flex flex-col gap-2">
+        <div class="flex items-center justify-between font-body text-body-md text-dark-on-surface-variant">
+          <span data-design-text-token="body-md">Service &amp; Sanitized Kit</span>
+          <span class="tabular-nums text-dark-on-surface" data-design-text-token="body-md">₹499</span>
+        </div>
+        <div class="flex items-center justify-between font-body text-body-md text-dark-on-surface-variant">
+          <span data-design-text-token="body-md">Doorstep Travel (White Town)</span>
+          <span class="rounded-full bg-success-container border border-success text-cream px-2 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">FREE</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-dark-outline-variant">
+          <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Total Payable</span>
+          <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹499</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Payment methods -->
+    <section class="flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Payment Method</h2>
+      <div class="flex flex-col gap-3">
+        <button type="button" class="pay-method rounded-lg bg-dark-surface-container border border-primary p-4 flex items-center justify-between text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+            </span>
+            <div>
+              <span class="font-title text-title-md text-dark-on-surface block" data-design-text-token="title-md">UPI Instant Pay</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">GPay, PhonePe, Paytm</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radio_button_checked</span>
+        </button>
+
+        <button type="button" class="pay-method rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 flex items-center justify-between text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-md bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">credit_card</span>
+            </span>
+            <div>
+              <span class="font-title text-title-md text-dark-on-surface block" data-design-text-token="title-md">Card</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Visa, Mastercard, RuPay</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+
+        <button type="button" class="pay-method rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 flex items-center justify-between text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-md bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+            </span>
+            <div>
+              <span class="font-title text-title-md text-dark-on-surface block" data-design-text-token="title-md">Pay at Doorstep</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Cash or UPI after grooming</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Pay CTA -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container border-t border-dark-outline-variant px-page-margin py-3">
+    <div class="max-w-md mx-auto">
+      <button id="payBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary text-on-primary px-6 py-4 font-body shadow-lg transition-transform duration-press ease-press active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Pay ₹499 &amp; Confirm</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Payment Success 3D Checkmark + Gold Particles Overlay -->
+  <div id="successModal" hidden role="dialog" aria-modal="true" aria-labelledby="successTitle" class="fixed inset-0 z-50 bg-obsidian/90 flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-sm rounded-lg bg-dark-surface-container border border-primary p-6 flex flex-col items-center text-center gap-4 shadow-2xl relative overflow-hidden">
+      <div class="relative w-24 h-24 flex items-center justify-center" style="perspective: 600px;">
+        <span class="gold-particle absolute w-2.5 h-2.5 rounded-full bg-primary" style="--tx:-42px; --ty:-36px;"></span>
+        <span class="gold-particle absolute w-2 h-2 rounded-full bg-gold-soft" style="--tx:44px; --ty:-32px;"></span>
+        <span class="gold-particle absolute w-2.5 h-2.5 rounded-full bg-primary" style="--tx:-48px; --ty:28px;"></span>
+        <span class="gold-particle absolute w-2 h-2 rounded-full bg-gold-soft" style="--tx:42px; --ty:34px;"></span>
+        <div class="check-3d-pop w-20 h-20 rounded-full bg-success text-on-success flex items-center justify-center shadow-xl border-2 border-primary">
+          <span class="material-symbols-outlined text-display-lg" aria-hidden="true">check</span>
+        </div>
+      </div>
+
+      <h2 id="successTitle" class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Booking Confirmed!</h2>
+      <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+        Arjun Sundaram is assigned and will arrive at 24 Rue Dumas, White Town by 6:15 PM.
+      </p>
+
+      <a href="../booking-tracking/BookingTracking.html" class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg">
+        <span data-design-text-token="label-lg">Track Live Barber</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">near_me</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('payBtn').addEventListener('click', () => {
+      document.getElementById('successModal').hidden = false;
+    });
+  </script>
+
+
+</body></html>

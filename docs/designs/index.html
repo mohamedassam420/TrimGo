@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrimGo — Interactive Preview &amp; Schema Explorer</title>
+  <link rel="icon" type="image/jpeg" href="/assets/trimgo-logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #D4A747;
+      --gold-tint: #FFEFD6;
+      --obsidian: #0D0D0F;
+      --charcoal: #1A1D24;
+      --elevated: #2D3038;
+      --cream: #F7F1E3;
+      --muted: #A9ABB4;
+      --outline: #2D3038;
+      --success: #2E9E5B;
+      --success-bg: #00391A;
+      --success-fg: #8DF9AC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--obsidian);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--outline);
+      background: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--obsidian);
+      display: grid;
+      place-items: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .brand span {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success-fg);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: calc(100vh - 73px);
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+    aside {
+      border-right: 1px solid var(--outline);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin: 0 0 10px 0;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--charcoal);
+      color: var(--cream);
+      border: 1px solid var(--outline);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      transition: border-color 0.15s, background 0.15s;
+      text-decoration: none;
+    }
+    .nav-btn:hover { border-color: var(--gold); }
+    .nav-btn.active {
+      border-color: var(--gold);
+      background: #231d10;
+    }
+    .nav-btn small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--obsidian);
+      background: var(--gold);
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .stage {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .stage-bar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stage-bar h2 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+    }
+    .open-raw {
+      color: var(--obsidian);
+      background: var(--gold);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .open-raw:hover { background: var(--gold-tint); }
+    .phone-frame {
+      width: 420px;
+      max-width: 100%;
+      height: 820px;
+      border-radius: 28px;
+      border: 8px solid var(--elevated);
+      background: var(--obsidian);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .doc-frame {
+      width: 100%;
+      max-width: 960px;
+      height: 760px;
+      border-radius: 16px;
+      border: 1px solid var(--outline);
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 20px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--obsidian);
+    }
+    .note {
+      background: var(--charcoal);
+      border: 1px solid var(--outline);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .note strong { color: var(--cream); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" style="width:60px;height:42px;padding:0;overflow:hidden;background:#0D0D0F;border:1px solid rgba(212,167,71,0.55);">
+        <img src="/assets/trimgo-logo.jpg" alt="TrimGo Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+      <div>
+        <h1>TrimGo</h1>
+        <span>Puducherry · Phase 1 Preview Hub</span>
+      </div>
+    </div>
+    <span class="badge"><span class="dot"></span>Step 1 Complete: Database Schema</span>
+  </header>
+
+  <main>
+    <aside>
+      <div>
+        <h2 class="section-title">Core Onboarding Flow (6)</h2>
+        <div class="nav-list" id="screen-nav"></div>
+      </div>
+
+      <div>
+        <h2 class="section-title">Booking Platform Pack (11)</h2>
+        <div class="nav-list" id="platform-nav"></div>
+      </div>
+
+      <div>
+        <h2 class="section-title">Step 1 — Database Files</h2>
+        <div class="nav-list" id="sql-nav"></div>
+      </div>
+
+      <div class="note">
+        <strong>Interactive prototype:</strong> Click inside the phone preview — navigation buttons like <em>Continue</em>, <em>Book Now</em>, <em>Continue to Checkout</em>, and <em>Confirm &amp; Pay</em> are routed between the core screens automatically.
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-bar">
+        <h2 id="stage-title">1. Splash &amp; Onboarding</h2>
+        <a id="open-direct" class="open-raw" href="/stitch_trimgo_grooming_platform_design/1._splash_onboarding/code.html" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+      </div>
+
+      <div id="phone-wrap" class="phone-frame">
+        <iframe id="preview-frame" title="TrimGo Screen Preview" src="/stitch_trimgo_grooming_platform_design/1._splash_onboarding/code.html"></iframe>
+      </div>
+
+      <pre id="code-viewer" class="doc-frame" hidden></pre>
+    </section>
+  </main>
+
+  <script>
+    const screens = [
+      { n: 1, title: 'Splash & Onboarding', sub: '3 slides · Puducherry brand intro', url: '/stitch_trimgo_grooming_platform_design/1._splash_onboarding/code.html' },
+      { n: 2, title: 'Customer Login & OTP', sub: '+91 OTP, Google sign-in, profile', url: '/stitch_trimgo_grooming_platform_design/2._customer_login_otp/code.html' },
+      { n: 3, title: 'Customer Home', sub: 'Services, packages, nearby barbers', url: '/stitch_trimgo_grooming_platform_design/3._customer_home/code.html' },
+      { n: 4, title: 'Barber & Slot Selection', sub: 'Verified barbers, date & time slots', url: '/stitch_trimgo_grooming_platform_design/4._barber_slot_selection/code.html' },
+      { n: 5, title: 'Price Summary & Payment', sub: '₹499 + ₹49 travel = ₹548 · UPI/Card/Cash', url: '/stitch_trimgo_grooming_platform_design/5._price_summary_payment/code.html' },
+      { n: 6, title: 'Confirmation & Live Tracking', sub: 'Booking #TG-PY-1042 & receipt', url: '/stitch_trimgo_grooming_platform_design/6._booking_confirmation_tracking/code.html' }
+    ];
+
+    const platformScreens = [
+      { n: 'A', title: 'Home', sub: 'Services, nearby barbers, motion toggle', url: '/stitch_trimgo_barber_booking_platform/trimgo_home/code.html' },
+      { n: 'B', title: 'OTP Login', sub: '4-digit OTP variant (verify vs 6-digit)', url: '/stitch_trimgo_barber_booking_platform/trimgo_otp_login/code.html' },
+      { n: 'C', title: 'Location Picker', sub: 'GPS & saved Puducherry addresses', url: '/stitch_trimgo_barber_booking_platform/trimgo_location_picker/code.html' },
+      { n: 'D', title: 'Barber & Slot Selection', sub: 'States: Live, Loading, Empty, Error', url: '/stitch_trimgo_barber_booking_platform/trimgo_barber_slot_selection/code.html' },
+      { n: 'E', title: 'Barber Profile', sub: 'Verified badge, hygiene, stats, reviews', url: '/stitch_trimgo_barber_booking_platform/trimgo_barber_profile/code.html' },
+      { n: 'F', title: 'Payment Checkout', sub: 'UPI, Card, Pay at Doorstep', url: '/stitch_trimgo_barber_booking_platform/trimgo_payment/code.html' },
+      { n: 'G', title: 'Live Booking Tracking', sub: 'En route ETA & barber card', url: '/stitch_trimgo_barber_booking_platform/trimgo_booking_tracking/code.html' },
+      { n: 'H', title: 'My Bookings', sub: 'Upcoming & past history', url: '/stitch_trimgo_barber_booking_platform/trimgo_my_bookings/code.html' },
+      { n: 'I', title: 'Cancel & Reschedule', sub: '60-min reschedule & refund preview', url: '/stitch_trimgo_barber_booking_platform/trimgo_cancel_reschedule/code.html' },
+      { n: 'J', title: 'Receipt & Review', sub: 'Phase 1 receipt · Phase 2 review/rewards', url: '/stitch_trimgo_barber_booking_platform/trimgo_receipt_review/code.html' },
+      { n: 'K', title: 'Gold Membership (Phase 2)', sub: 'Deferred membership pass preview', url: '/stitch_trimgo_barber_booking_platform/trimgo_gold_membership/code.html' }
+    ];
+
+    const sqlFiles = [
+      { title: 'SCHEMA.md', sub: 'Overview, counts & design pack sync', url: '/docs/database/SCHEMA.md' },
+      { title: '0001_extensions_and_types.sql', sub: 'Extensions, 16 enums, code sequences', url: '/supabase/migrations/20261226000001_extensions_and_types.sql' },
+      { title: '0002_phase1_core_schema.sql', sub: '22 tables, GiST lock, state machine', url: '/supabase/migrations/20261226000002_phase1_core_schema.sql' },
+      { title: '0003_rls_and_storage.sql', sub: 'RLS policies & private buckets', url: '/supabase/migrations/20261226000003_rls_and_storage.sql' },
+      { title: '0004_rpcs_and_views.sql', sub: 'Slot check, deletion RPC, Realtime', url: '/supabase/migrations/20261226000004_rpcs_and_views.sql' },
+      { title: '0005_privacy_and_security_hardening.sql', sub: 'user_consents & verified_barbers_view fix', url: '/supabase/migrations/20261226000005_privacy_and_security_hardening.sql' },
+      { title: 'seed.sql', sub: 'Puducherry services & sample barbers', url: '/supabase/seed.sql' },
+      { title: 'phase2_deferred_tables.sql', sub: 'Deferred reviews, memberships, rewards', url: '/docs/database/phase2_deferred_tables.sql' },
+      { title: 'config.toml', sub: 'Supabase OTP & MFA config', url: '/supabase/config.toml' }
+    ];
+
+    const screenNav = document.getElementById('screen-nav');
+    const platformNav = document.getElementById('platform-nav');
+    const sqlNav = document.getElementById('sql-nav');
+    const stageTitle = document.getElementById('stage-title');
+    const openDirect = document.getElementById('open-direct');
+    const phoneWrap = document.getElementById('phone-wrap');
+    const previewFrame = document.getElementById('preview-frame');
+    const codeViewer = document.getElementById('code-viewer');
+
+    function setActive(btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function showScreen(s, btn) {
+      setActive(btn);
+      stageTitle.textContent = s.n + '. ' + s.title;
+      openDirect.href = s.url;
+      codeViewer.hidden = true;
+      phoneWrap.hidden = false;
+      previewFrame.src = s.url;
+    }
+
+    async function showDoc(d, btn) {
+      setActive(btn);
+      stageTitle.textContent = d.title;
+      openDirect.href = d.url;
+      phoneWrap.hidden = true;
+      codeViewer.hidden = false;
+      codeViewer.textContent = 'Loading ' + d.title + '...';
+      try {
+        const res = await fetch(d.url);
+        codeViewer.textContent = await res.text();
+      } catch (err) {
+        codeViewer.textContent = 'Failed to load file: ' + err.message;
+      }
+    }
+
+    screens.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-btn' + (idx === 0 ? ' active' : '');
+      btn.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><span class="step-num">' + s.n + '</span><div>' + s.title + '<small>' + s.sub + '</small></div></div>';
+      btn.onclick = () => showScreen(s, btn);
+      screenNav.appendChild(btn);
+    });
+
+    platformScreens.forEach((s) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-btn';
+      btn.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><span class="step-num">' + s.n + '</span><div>' + s.title + '<small>' + s.sub + '</small></div></div>';
+      btn.onclick = () => showScreen(s, btn);
+      platformNav.appendChild(btn);
+    });
+
+    sqlFiles.forEach((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-btn';
+      btn.innerHTML = '<div>' + d.title + '<small>' + d.sub + '</small></div>';
+      btn.onclick = () => showDoc(d, btn);
+      sqlNav.appendChild(btn);
+    });
+  </script>
+</body>
+</html>

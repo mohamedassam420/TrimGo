@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrimGo — OTP Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#0D0D0F',
+        'charcoal': '#1A1D24',
+        'gold': '#D4A747',
+        'gold-soft': '#EFC05D',
+        'gold-muted': '#977112',
+        'gold-container': '#402D00',
+        'cream': '#F7F1E3',
+        'cream-muted': '#D2C5B1',
+        'success': '#2E9E5B',
+        'on-success': '#00210D',
+        'success-container': '#00391A',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#68000C',
+        'primary': '#D4A747',
+        'on-primary': '#0D0D0F',
+        'light-surface': '#F7F1E3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#EFE1CC',
+        'light-on-surface': '#0D0D0F',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D2C5B1',
+        'dark-surface': '#0D0D0F',
+        'dark-surface-container': '#1A1D24',
+        'dark-surface-container-high': '#2D3038',
+        'dark-on-surface': '#F7F1E3',
+        'dark-on-surface-variant': '#A9ABB4',
+        'dark-outline': '#74777F',
+        'dark-outline-variant': '#2D3038',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '200ms',
+        'card-lift': '250ms',
+        'icon-turn': '320ms',
+        'celebrate': '380ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'card-lift': '0ms',
+        'icon-turn': '0ms',
+        'celebrate': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'icon-turn': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'celebrate': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-8px) rotate(4deg); }
+    }
+    @keyframes floatSlowAlt {
+      0%, 100% { transform: translateY(0px) rotate(5deg); }
+      50% { transform: translateY(-6px) rotate(-5deg); }
+    }
+    .float-tool-1 { animation: floatSlow 4.2s ease-in-out infinite; }
+    .float-tool-2 { animation: floatSlowAlt 4.8s ease-in-out infinite; }
+    .float-tool-3 { animation: floatSlow 5.2s ease-in-out infinite; }
+    html[data-reduce-motion="true"] .float-tool-1,
+    html[data-reduce-motion="true"] .float-tool-2,
+    html[data-reduce-motion="true"] .float-tool-3 {
+      animation: none;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .float-tool-1, .float-tool-2, .float-tool-3 { animation: none; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header -->
+    <header class="flex items-center justify-between">
+      <a href="../splash/Splash.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to splash" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant transition-transform duration-press ease-press active:scale-95">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <button id="reduceMotionBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant px-3 py-1.5 text-dark-on-surface-variant transition-transform duration-press ease-press active:scale-95">
+        <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">motion_photos_paused</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" id="reduceMotionLabel">Motion: On</span>
+      </button>
+    </header>
+
+    <!-- Floating 3D tools illustration stage -->
+    <section class="flex flex-col gap-gutter-lg">
+      <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-5 flex items-center justify-around">
+        <div class="float-tool-1 w-14 h-14 rounded-lg bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center shadow-lg">
+          <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">content_cut</span>
+        </div>
+        <div class="float-tool-2 w-14 h-14 rounded-lg bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center shadow-lg">
+          <span class="material-symbols-outlined text-cream text-headline-lg" aria-hidden="true">straighten</span>
+        </div>
+        <div class="float-tool-3 w-14 h-14 rounded-lg bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center shadow-lg">
+          <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">electric_bolt</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <h1 class="font-display text-display-lg-mobile text-dark-on-surface" data-design-text-token="display-lg-mobile">
+          Sign in to TrimGo
+        </h1>
+        <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+          Enter your Puducherry mobile number to receive a 4-digit OTP.
+        </p>
+      </div>
+
+      <!-- Phone number card -->
+      <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 flex flex-col gap-4">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Mobile number</span>
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 font-label text-label-lg text-primary tabular-nums">+91</span>
+            <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" value="9842341020" placeholder="98423 41020" class="w-full rounded-md bg-dark-surface border border-dark-outline-variant text-dark-on-surface placeholder-dark-on-surface-variant pl-14 pr-4 py-3 font-body text-body-lg tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Instant SMS verification—no password needed.</span>
+        </label>
+
+        <!-- 4-Digit OTP Section -->
+        <div class="flex flex-col gap-2 pt-2 border-t border-dark-outline-variant">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">4-Digit OTP</span>
+            <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">Resend in 00:24</span>
+          </div>
+          <div class="grid grid-cols-4 gap-3">
+            <input type="text" inputmode="numeric" maxlength="1" value="4" aria-label="OTP digit 1" class="otp-box h-12 text-center rounded-md bg-dark-surface border border-primary text-dark-on-surface font-title text-title-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            <input type="text" inputmode="numeric" maxlength="1" value="8" aria-label="OTP digit 2" class="otp-box h-12 text-center rounded-md bg-dark-surface border border-primary text-dark-on-surface font-title text-title-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            <input type="text" inputmode="numeric" maxlength="1" value="2" aria-label="OTP digit 3" class="otp-box h-12 text-center rounded-md bg-dark-surface border border-primary text-dark-on-surface font-title text-title-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            <input type="text" inputmode="numeric" maxlength="1" value="9" aria-label="OTP digit 4" class="otp-box h-12 text-center rounded-md bg-dark-surface border border-primary text-dark-on-surface font-title text-title-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+          <p id="otpError" hidden role="alert" class="font-body text-body-sm text-error" data-design-text-token="body-sm">
+            Please enter all 4 digits from your SMS.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary CTA -->
+    <footer class="flex flex-col gap-3">
+      <a id="verifyBtn" href="../customer-home/CustomerHome.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary text-on-primary px-6 py-4 font-body shadow-lg transition-transform duration-press ease-press hover:-translate-y-0.5 active:scale-95">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Verify &amp; Continue</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+      <p class="text-center font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+        By continuing, you agree to TrimGo Terms &amp; Hygiene Charter.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const boxes = document.querySelectorAll('.otp-box');
+    const otpError = document.getElementById('otpError');
+    boxes.forEach((box, idx) => {
+      box.addEventListener('input', () => {
+        otpError.hidden = true;
+        if (box.value.length === 1 && idx < boxes.length - 1) boxes[idx + 1].focus();
+      });
+    });
+
+    document.getElementById('verifyBtn').addEventListener('click', (e) => {
+      const code = Array.from(boxes).map(b => b.value.trim()).join('');
+      if (code.length < 4) {
+        e.preventDefault();
+        otpError.hidden = false;
+      }
+    });
+
+    const btn = document.getElementById('reduceMotionBtn');
+    const label = document.getElementById('reduceMotionLabel');
+    btn.addEventListener('click', () => {
+      const reduced = document.documentElement.getAttribute('data-reduce-motion') === 'true';
+      document.documentElement.setAttribute('data-reduce-motion', reduced ? 'false' : 'true');
+      btn.setAttribute('aria-pressed', reduced ? 'false' : 'true');
+      label.textContent = reduced ? 'Motion: On' : 'Motion: Off';
+    });
+  </script>
+
+
+</body></html>

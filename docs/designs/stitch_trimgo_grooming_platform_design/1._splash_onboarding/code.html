@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrimGo — Welcome</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#D4A747',
+        'on-gold': '#0D0D0F',
+        'gold-soft': '#261900',
+        'gold-tint': '#FFEFD6',
+        'obsidian': '#0D0D0F',
+        'charcoal': '#1A1D24',
+        'charcoal-elevated': '#2D3038',
+        'cream': '#F7F1E3',
+        'pure-white': '#FFFFFF',
+        'success': '#2E9E5B',
+        'on-success': '#0D0D0F',
+        'success-container': '#00391A',
+        'on-success-container': '#8DF9AC',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'light-primary': '#D4A747',
+        'light-on-primary': '#0D0D0F',
+        'light-surface': '#F7F1E3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#EFE1CC',
+        'light-on-surface': '#0D0D0F',
+        'light-on-surface-muted': '#4E4637',
+        'light-outline': '#D2C5B1',
+        'light-outline-subtle': '#EFE1CC',
+        'dark-primary': '#D4A747',
+        'dark-on-primary': '#0D0D0F',
+        'dark-surface': '#0D0D0F',
+        'dark-surface-container': '#1A1D24',
+        'dark-surface-container-high': '#2D3038',
+        'dark-on-surface': '#F7F1E3',
+        'dark-on-surface-muted': '#A9ABB4',
+        'dark-outline': '#44474F',
+        'dark-outline-subtle': '#2D3038',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <main class="min-h-[884px] max-w-md mx-auto bg-dark-surface flex flex-col justify-between px-page-margin py-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand & Skip -->
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-14 h-10 rounded-md overflow-hidden border border-gold bg-dark-surface flex items-center justify-center shrink-0">
+          <img src="/assets/trimgo-logo.jpg" alt="TrimGo Logo" class="w-full h-full object-cover" />
+        </span>
+        <div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface block">TrimGo</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold block">Puducherry</span>
+        </div>
+      </div>
+      <a href="../customer-login/CustomerLogin.html" class="min-h-touch-target inline-flex items-center px-gutter-md text-label-md font-label text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-md">Skip</span>
+      </a>
+    </header>
+
+    <!-- Splash / Onboarding Slide Stage -->
+    <section class="flex-1 flex flex-col justify-center gap-gutter-xl py-gutter-xl">
+      <div class="relative rounded-lg overflow-hidden bg-dark-surface-container border border-dark-outline-subtle">
+        <img src="images/image_1.png" alt="TrimGo brushed gold barber tools on dark slate" class="w-full h-56 object-cover">
+        <div class="p-gutter-lg bg-dark-surface-container flex items-center justify-between border-t border-dark-outline-subtle">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">Your Time, Your Place</span>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Verified Barbers</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Slide Copy -->
+      <div id="slide-0" class="flex flex-col gap-gutter-sm">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-gold">Slide 1 of 3 · Save Time</p>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance">
+          Premium Grooming. Zero Wait.
+        </h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-muted text-pretty">
+          Skip salon queues across Puducherry. Book background-verified master barbers to your home or office in under 60 seconds.
+        </p>
+      </div>
+
+      <div id="slide-1" class="flex flex-col gap-gutter-sm" hidden>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-gold">Slide 2 of 3 · At Your Location</p>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance">
+          Your Home or Office Studio
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-muted text-pretty">
+          From White Town residences to Lawspet offices, our barbers arrive on time with single-use hygiene kits and zero mess.
+        </p>
+      </div>
+
+      <div id="slide-2" class="flex flex-col gap-gutter-sm" hidden>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-gold">Slide 3 of 3 · Trusted Service</p>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance">
+          Upfront Pricing &amp; Live Tracking
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-muted text-pretty">
+          Pay via UPI, cards, wallets, or cash after service. Track your barber live from confirmation to doorstep arrival.
+        </p>
+      </div>
+
+      <!-- Step Dots -->
+      <div class="flex items-center gap-gutter-sm" role="tablist" aria-label="Onboarding slides">
+        <button type="button" onclick="showSlide(0)" id="dot-0" aria-label="Slide 1" class="h-2 w-8 rounded-full bg-gold transition-all duration-state-change"></button>
+        <button type="button" onclick="showSlide(1)" id="dot-1" aria-label="Slide 2" class="h-2 w-2 rounded-full bg-dark-outline transition-all duration-state-change"></button>
+        <button type="button" onclick="showSlide(2)" id="dot-2" aria-label="Slide 3" class="h-2 w-2 rounded-full bg-dark-outline transition-all duration-state-change"></button>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <footer class="flex flex-col gap-gutter-md">
+      <button id="next-slide-btn" type="button" onclick="nextSlide()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch-target w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-gold text-on-gold font-headline text-label-lg transition-colors duration-state-change hover:bg-gold-tint">
+        <span data-design-text-token="label-lg">Continue</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </button>
+      <a id="get-started-link" href="../customer-login/CustomerLogin.html" hidden data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch-target w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-gold text-on-gold font-headline text-label-lg transition-colors duration-state-change hover:bg-gold-tint">
+        <span data-design-text-token="label-lg">Get Started</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+
+  </main>
+
+  <script>
+    var currentSlide = 0;
+    function showSlide(index) {
+      currentSlide = index;
+      for (var i = 0; i < 3; i++) {
+        var slideEl = document.getElementById('slide-' + i);
+        var dotEl = document.getElementById('dot-' + i);
+        if (i === index) {
+          slideEl.removeAttribute('hidden');
+          dotEl.className = 'h-2 w-8 rounded-full bg-gold transition-all duration-state-change';
+        } else {
+          slideEl.setAttribute('hidden', '');
+          dotEl.className = 'h-2 w-2 rounded-full bg-dark-outline transition-all duration-state-change';
+        }
+      }
+      var nextBtn = document.getElementById('next-slide-btn');
+      var startLink = document.getElementById('get-started-link');
+      if (index === 2) {
+        nextBtn.setAttribute('hidden', '');
+        startLink.removeAttribute('hidden');
+      } else {
+        nextBtn.removeAttribute('hidden');
+        startLink.setAttribute('hidden', '');
+      }
+    }
+    function nextSlide() {
+      if (currentSlide < 2) {
+        showSlide(currentSlide + 1);
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,9 @@
+# Secrets & local runtime data
+.env
+backend/.env
+backend/.data/
+*.enc
+node_modules/
+.next/
+build/
+.dart_tool/

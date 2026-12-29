@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrimGo — Cancel &amp; Reschedule</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#0D0D0F',
+        'charcoal': '#1A1D24',
+        'gold': '#D4A747',
+        'gold-soft': '#EFC05D',
+        'gold-muted': '#977112',
+        'gold-container': '#402D00',
+        'cream': '#F7F1E3',
+        'cream-muted': '#D2C5B1',
+        'success': '#2E9E5B',
+        'on-success': '#00210D',
+        'success-container': '#00391A',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#68000C',
+        'primary': '#D4A747',
+        'on-primary': '#0D0D0F',
+        'light-surface': '#F7F1E3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#EFE1CC',
+        'light-on-surface': '#0D0D0F',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D2C5B1',
+        'dark-surface': '#0D0D0F',
+        'dark-surface-container': '#1A1D24',
+        'dark-surface-container-high': '#2D3038',
+        'dark-on-surface': '#F7F1E3',
+        'dark-on-surface-variant': '#A9ABB4',
+        'dark-outline': '#74777F',
+        'dark-outline-variant': '#2D3038',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '200ms',
+        'card-lift': '250ms',
+        'icon-turn': '320ms',
+        'celebrate': '380ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'card-lift': '0ms',
+        'icon-turn': '0ms',
+        'celebrate': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'icon-turn': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'celebrate': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased pb-28">
+  <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+      <a href="../my-bookings/MyBookings.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to My Bookings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Modify #TG-PY-1042</h1>
+      <span class="w-10"></span>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-page-margin pt-gutter-md flex flex-col gap-section">
+    <!-- Current Booking Summary -->
+    <article class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 flex items-center gap-3">
+      <img src="images/image_1.png" alt="Karthik Sundaram" class="w-14 h-14 rounded-md object-cover border border-primary">
+      <div class="flex-1 min-w-0">
+        <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Executive Haircut</h2>
+        <p class="font-body text-body-sm text-dark-on-surface-variant text-balance" data-design-text-token="body-sm">Karthik Sundaram • Today, 4:30 PM</p>
+      </div>
+      <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹548</span>
+    </article>
+
+    <!-- Reschedule Slot Picker -->
+    <section class="flex flex-col gap-3">
+      <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Pick a New Time Slot</h2>
+      <div class="grid grid-cols-3 gap-2.5">
+        <button type="button" class="res-slot rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface py-3 font-label text-label-lg tabular-nums">5:15 PM</button>
+        <button type="button" aria-pressed="true" class="res-slot rounded-md bg-primary text-on-primary py-3 font-label text-label-lg tabular-nums">6:00 PM</button>
+        <button type="button" class="res-slot rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface py-3 font-label text-label-lg tabular-nums">6:45 PM</button>
+      </div>
+      <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+        Free rescheduling up to 60 minutes before your slot.
+      </p>
+    </section>
+
+    <!-- Cancel Section -->
+    <section class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 flex flex-col gap-3">
+      <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Need to Cancel Instead?</h2>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="rounded-full bg-dark-surface border border-dark-outline-variant px-3.5 py-1.5 font-label text-label-sm text-dark-on-surface">Plans changed</button>
+        <button type="button" class="rounded-full bg-dark-surface border border-dark-outline-variant px-3.5 py-1.5 font-label text-label-sm text-dark-on-surface">Booked wrong slot</button>
+        <button type="button" class="rounded-full bg-dark-surface border border-dark-outline-variant px-3.5 py-1.5 font-label text-label-sm text-dark-on-surface">Barber delay</button>
+      </div>
+      <p class="font-body text-body-sm text-cream" data-design-text-token="body-sm">
+        100% instant UPI refund (₹548) to your original payment method.
+      </p>
+      <button type="button" class="rounded-md bg-error-container border border-error text-cream py-3 font-label text-label-lg">
+        Cancel Booking &amp; Refund ₹548
+      </button>
+    </section>
+  </main>
+
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container border-t border-dark-outline-variant px-page-margin py-3">
+    <div class="max-w-md mx-auto">
+      <a href="../my-bookings/MyBookings.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg shadow-lg transition-transform duration-press ease-press active:scale-95">
+        <span data-design-text-token="label-lg">Confirm New Slot · 6:00 PM</span>
+      </a>
+    </div>
+  </footer>
+
+
+</body></html>

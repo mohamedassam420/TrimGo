@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrimGo — Admin Operations Console | Puducherry</title>
+  <link rel="icon" type="image/jpeg" href="/assets/trimgo-logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .adm-wrap { padding: 28px 24px 96px; max-width: 1280px; margin: 0 auto; }
+    .adm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0 24px; }
+    .kpi { background: var(--charcoal); border: 1px solid var(--outline); border-radius: 16px; padding: 16px; }
+    .kpi small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi strong { font-family: 'Poppins', sans-serif; font-size: 24px; color: var(--gold-bright); }
+    .adm-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .adm-tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--outline); background: var(--charcoal); color: var(--cream); cursor: pointer; font-size: 12px; font-weight: 600; }
+    .adm-tab.active { background: var(--gold); color: #0d0d0f; border-color: var(--gold); }
+    .adm-panel { background: linear-gradient(165deg, #1a1e28 0%, #12151b 100%); border: 1px solid var(--outline); border-radius: 20px; padding: 20px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .pill-ok { background: var(--success-bg); color: var(--success-fg); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill-warn { background: rgba(214,69,69,0.2); color: #ff8c8c; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill-gold { background: rgba(212,167,71,0.18); color: var(--gold-bright); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/home" class="brand">
+        <span class="brand-mark brand-mark-img"><img src="/assets/trimgo-logo.jpg" alt="TrimGo" /></span>
+        <div><div class="brand-name">TrimGo</div><div class="brand-city">Admin Portal (2FA Protected)</div></div>
+      </a>
+      <nav class="nav-links">
+        <a href="/home">Customer Home</a>
+        <a href="/barber">Barber App</a>
+        <a href="/admin" style="color:var(--gold-bright);">Admin</a>
+        <a href="/designs">Designs</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-open-ai="Show platform refund and cancellation policy">
+          <span class="material-symbols-outlined" style="font-size:16px;color:var(--gold);">auto_awesome</span>Ask AI
+        </button>
+        <a href="/" class="btn btn-gold btn-sm">Switch Role</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="adm-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>
+        <h1 style="margin:0 0 4px;">Admin Operations Console</h1>
+        <p style="margin:0;color:var(--muted);">Puducherry Phase 1 · Barber approvals, bookings, pricing, payments, refunds, commissions, complaints &amp; audit logs.</p>
+      </div>
+      <button id="adm-refresh-btn" type="button" class="btn btn-ghost btn-sm">Refresh Data</button>
+    </div>
+
+    <div id="adm-auth-gate" class="adm-panel" style="margin-top:20px;" hidden>
+      <h3 style="margin:0 0 8px;">Admin Two-Step Verification (2FA) Required</h3>
+      <p style="margin:0 0 14px;color:var(--muted);">Sign in via the <strong>Admin</strong> tab using invite-only email + password + RFC 6238 TOTP code. Dev account: <code>admin@trimgo.local</code> / <code>TrimGoAdmin!2026</code>.</p>
+      <a href="/" class="btn btn-gold btn-sm">Open Admin 2FA Login</a>
+    </div>
+
+    <div id="adm-body" hidden>
+      <div id="adm-integrations" style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;"></div>
+      <div id="adm-kpis" class="adm-kpis"></div>
+
+      <div class="adm-tabs" role="tablist">
+        <button class="adm-tab active" data-tab="barbers">Barber Approvals</button>
+        <button class="adm-tab" data-tab="bookings">Bookings</button>
+        <button class="adm-tab" data-tab="users">Users</button>
+        <button class="adm-tab" data-tab="pricing">Pricing &amp; Rules</button>
+        <button class="adm-tab" data-tab="payments">Payments</button>
+        <button class="adm-tab" data-tab="refunds">Refunds</button>
+        <button class="adm-tab" data-tab="commissions">Commissions</button>
+        <button class="adm-tab" data-tab="complaints">Complaints</button>
+        <button class="adm-tab" data-tab="audit">Audit Logs</button>
+      </div>
+
+      <section id="adm-panel" class="adm-panel"></section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/api.js"></script>
+  <script src="/chatbot.js"></script>
+  <script>
+    (async function () {
+      const API = window.TrimGoAPI;
+      const inr = (p) => '₹' + Math.round((p || 0) / 100).toLocaleString('en-IN');
+      const toast = (m) => { const el = document.getElementById('toast'); el.textContent = m; el.hidden = false; setTimeout(() => el.hidden = true, 3500); };
+      let currentTab = 'barbers';
+      let report = null;
+      let barbers = [];
+
+      async function loadAll() {
+        if (!API.getToken()) { document.getElementById('adm-auth-gate').hidden = false; return; }
+        try {
+          [report, { barbers }] = await Promise.all([API.adminReports(), API.adminBarbers()]);
+          const intRes = await fetch('/api/integrations/status').then((r) => r.json()).catch(() => null);
+          document.getElementById('adm-auth-gate').hidden = true;
+          document.getElementById('adm-body').hidden = false;
+          if (intRes) {
+            const items = [
+              ['Secrets', intRes.secretsHardened ? '256-bit Ready' : 'Default', intRes.secretsHardened],
+              ['DB', intRes.supabase, intRes.supabase === 'configured'],
+              ['Razorpay', intRes.razorpay, intRes.razorpay === 'configured'],
+              ['Maps', intRes.googleMaps, intRes.googleMaps === 'configured'],
+              ['FCM', intRes.fcm, intRes.fcm === 'configured'],
+              ['AI', intRes.aiModel, intRes.aiModel !== 'local_concierge']
+            ];
+            document.getElementById('adm-integrations').innerHTML = items
+              .map(([k, v, ok]) => `<span class="${ok ? 'pill-ok' : 'pill-gold'}">${k}: ${v}</span>`)
+              .join('');
+          }
+          const o = report.overview;
+          document.getElementById('adm-kpis').innerHTML = [
+            ['Users', o.usersCount],
+            ['Verified Barbers', o.verifiedBarbersCount],
+            ['Pending KYC', o.pendingBarbersCount],
+            ['Bookings', o.bookingsCount],
+            ['Revenue', inr(o.revenuePaise)],
+            ['Commission', inr(o.commissionPaise)],
+            ['Pending Refunds', o.pendingRefundsCount],
+            ['Open Complaints', o.openComplaintsCount]
+          ].map(([k, v]) => `<div class="kpi"><small>${k}</small><strong>${v}</strong></div>`).join('');
+          renderTab();
+        } catch (e) {
+          document.getElementById('adm-auth-gate').hidden = false;
+          document.getElementById('adm-body').hidden = true;
+          toast(e.message);
+        }
+      }
+
+      function renderTab() {
+        const el = document.getElementById('adm-panel');
+        if (currentTab === 'barbers') {
+          el.innerHTML = `<table><thead><tr><th>Barber</th><th>Area</th><th>Status</th><th>Encrypted Docs</th><th>Actions</th></tr></thead><tbody>${
+            barbers.map((b) => `<tr>
+              <td><strong>${b.displayName}</strong><br/><small style="color:var(--muted)">${b.specialty}</small></td>
+              <td>${b.serviceArea}</td>
+              <td><span class="${b.verificationStatus==='approved'?'pill-ok':b.verificationStatus==='pending'?'pill-gold':'pill-warn'}">${b.verificationStatus}</span></td>
+              <td>${(b.documents||[]).length} encrypted</td>
+              <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-gold btn-sm" data-rev="${b.id}" data-st="approved">Approve</button>
+                <button class="btn btn-ghost btn-sm" data-rev="${b.id}" data-st="rejected">Reject</button>
+                <button class="btn btn-ghost btn-sm" data-rev="${b.id}" data-st="suspended">Suspend</button>
+              </td></tr>`).join('')
+          }</tbody></table>`;
+          el.querySelectorAll('[data-rev]').forEach((btn) => {
+            btn.onclick = async () => {
+              try {
+                await API.adminReviewBarber(btn.dataset.rev, btn.dataset.st, btn.dataset.st === 'rejected' ? 'Resubmit clearer ID' : null);
+                toast(`Barber marked ${btn.dataset.st}`);
+                loadAll();
+              } catch (e) { toast(e.message); }
+            };
+          });
+        } else if (currentTab === 'bookings') {
+          el.innerHTML = report.bookings.length
+            ? `<table><thead><tr><th>Code</th><th>Service</th><th>Barber</th><th>Slot</th><th>Total</th><th>Status</th></tr></thead><tbody>${
+                report.bookings.map((b) => `<tr><td>${b.code}</td><td>${b.itemName}</td><td>${b.barberName}</td><td>${b.dateLabel} ${b.slot}</td><td>${inr(b.totalPaise)}</td><td><span class="pill-gold">${b.status}</span></td></tr>`).join('')
+              }</tbody></table>`
+            : '<p style="color:var(--muted);">No bookings recorded yet.</p>';
+        } else if (currentTab === 'users') {
+          el.innerHTML = `<table><thead><tr><th>Name</th><th>Role</th><th>Contact</th><th>Status</th><th>Action</th></tr></thead><tbody>${
+            report.users.map((u) => `<tr><td>${u.name}</td><td>${u.role}</td><td>${u.phone || u.email || '-'}</td><td><span class="${u.isActive?'pill-ok':'pill-warn'}">${u.isActive?'active':'suspended'}</span></td><td>${
+              u.role !== 'admin' ? `<button class="btn btn-ghost btn-sm" data-usr="${u.id}" data-act="${!u.isActive}">${u.isActive?'Suspend':'Activate'}</button>` : 'Protected'
+            }</td></tr>`).join('')
+          }</tbody></table>`;
+          el.querySelectorAll('[data-usr]').forEach((btn) => {
+            btn.onclick = async () => {
+              try { await API.adminToggleUser(btn.dataset.usr, btn.dataset.act === 'true'); toast('User status updated'); loadAll(); }
+              catch (e) { toast(e.message); }
+            };
+          });
+        } else if (currentTab === 'pricing') {
+          const s = report.settings;
+          el.innerHTML = `<div class="settings-grid">
+            <label>Travel Fee (paise)<input id="s-travel" class="input" type="number" value="${s.defaultTravelFeePaise}" /></label>
+            <label>Hygiene Kit Fee (paise)<input id="s-hygiene" class="input" type="number" value="${s.hygieneKitFeePaise}" /></label>
+            <label>Default Commission %<input id="s-comm" class="input" type="number" value="${s.defaultCommissionPct}" /></label>
+            <label>GST %<input id="s-gst" class="input" type="number" value="${s.taxGstPct}" /></label>
+            <label>Travel Buffer Before (mins)<input id="s-bufb" class="input" type="number" value="${s.defaultTravelBufferBeforeMins}" /></label>
+            <label>Travel Buffer After (mins)<input id="s-bufa" class="input" type="number" value="${s.defaultTravelBufferAfterMins}" /></label>
+            <label>Late Cancel Refund %<input id="s-late" class="input" type="number" value="${s.lateCancelRefundPct}" /></label>
+            <label>Max Reschedules<input id="s-resch" class="input" type="number" value="${s.maxReschedulesPerBooking}" /></label>
+          </div>
+          <button id="save-settings-btn" class="btn btn-gold btn-sm" style="margin-top:16px;">Save Pricing &amp; Rules</button>`;
+          document.getElementById('save-settings-btn').onclick = async () => {
+            try {
+              await API.adminUpdateSettings({
+                defaultTravelFeePaise: Number(document.getElementById('s-travel').value),
+                hygieneKitFeePaise: Number(document.getElementById('s-hygiene').value),
+                defaultCommissionPct: Number(document.getElementById('s-comm').value),
+                taxGstPct: Number(document.getElementById('s-gst').value),
+                defaultTravelBufferBeforeMins: Number(document.getElementById('s-bufb').value),
+                defaultTravelBufferAfterMins: Number(document.getElementById('s-bufa').value),
+                lateCancelRefundPct: Number(document.getElementById('s-late').value),
+                maxReschedulesPerBooking: Number(document.getElementById('s-resch').value)
+              });
+              toast('Platform settings saved & audited!');
+              loadAll();
+            } catch (e) { toast(e.message); }
+          };
+        } else if (currentTab === 'payments') {
+          el.innerHTML = report.payments.length
+            ? `<table><thead><tr><th>Receipt</th><th>Method</th><th>Amount</th><th>Status</th><th>HMAC Verified</th></tr></thead><tbody>${
+                report.payments.map((p) => `<tr><td>${p.receiptNumber}</td><td>${p.method}</td><td>${inr(p.amountPaise)}</td><td>${p.status}</td><td><span class="${p.razorpaySignatureVerified?'pill-ok':'pill-gold'}">${p.razorpaySignatureVerified?'VERIFIED':'PENDING'}</span></td></tr>`).join('')
+              }</tbody></table>`
+            : '<p style="color:var(--muted);">No payments yet.</p>';
+        } else if (currentTab === 'refunds') {
+          el.innerHTML = report.refunds.length
+            ? `<table><thead><tr><th>Booking</th><th>Amount</th><th>%</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody>${
+                report.refunds.map((r) => `<tr><td>${r.bookingId.slice(0,8)}</td><td>${inr(r.amountPaise)}</td><td>${r.refundPct}%</td><td>${r.reason}</td><td>${r.status}</td><td>${
+                  r.status==='requested' ? `<button class="btn btn-gold btn-sm" data-ref="${r.id}" data-rs="processed">Process</button> <button class="btn btn-ghost btn-sm" data-ref="${r.id}" data-rs="rejected">Reject</button>` : 'Done'
+                }</td></tr>`).join('')
+              }</tbody></table>`
+            : '<p style="color:var(--muted);">No refund requests.</p>';
+          el.querySelectorAll('[data-ref]').forEach((btn) => {
+            btn.onclick = async () => {
+              try { await API.adminProcessRefund(btn.dataset.ref, btn.dataset.rs); toast('Refund updated'); loadAll(); }
+              catch (e) { toast(e.message); }
+            };
+          });
+        } else if (currentTab === 'commissions') {
+          el.innerHTML = report.commissions.length
+            ? `<table><thead><tr><th>Booking</th><th>Gross</th><th>Commission</th><th>Barber Payout</th><th>Status</th><th>Action</th></tr></thead><tbody>${
+                report.commissions.map((c) => `<tr><td>${c.bookingId.slice(0,8)}</td><td>${inr(c.grossAmountPaise)}</td><td>${inr(c.commissionPaise)} (${c.commissionPct}%)</td><td>${inr(c.barberPayoutPaise)}</td><td>${c.status}</td><td>${
+                  c.status==='payable' ? `<button class="btn btn-gold btn-sm" data-pay="${c.id}">Mark Paid</button>` : c.payoutReference || 'Paid'
+                }</td></tr>`).join('')
+              }</tbody></table>`
+            : '<p style="color:var(--muted);">No completed commissions yet.</p>';
+          el.querySelectorAll('[data-pay]').forEach((btn) => {
+            btn.onclick = async () => {
+              try { await API.adminMarkCommissionPaid(btn.dataset.pay, `TG-PAY-${Date.now()}`); toast('Payout marked paid'); loadAll(); }
+              catch (e) { toast(e.message); }
+            };
+          });
+        } else if (currentTab === 'complaints') {
+          el.innerHTML = report.complaints.length
+            ? `<table><thead><tr><th>Code</th><th>Subject</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead><tbody>${
+                report.complaints.map((c) => `<tr><td>${c.complaintCode}</td><td>${c.subject}</td><td>${c.severity}</td><td>${c.status}</td><td>${
+                  c.status==='open' ? `<button class="btn btn-gold btn-sm" data-cmp="${c.id}">Resolve</button>` : 'Closed'
+                }</td></tr>`).join('')
+              }</tbody></table>`
+            : '<p style="color:var(--muted);">No complaints logged.</p>';
+          el.querySelectorAll('[data-cmp]').forEach((btn) => {
+            btn.onclick = async () => {
+              try { await API.adminResolveComplaint(btn.dataset.cmp, 'resolved', 'Resolved by admin'); toast('Complaint resolved'); loadAll(); }
+              catch (e) { toast(e.message); }
+            };
+          });
+        } else if (currentTab === 'audit') {
+          el.innerHTML = report.auditLogs.length
+            ? `<table><thead><tr><th>Time</th><th>Action</th><th>Table</th><th>Target</th></tr></thead><tbody>${
+                report.auditLogs.map((a) => `<tr><td>${new Date(a.createdAt).toLocaleString()}</td><td><code>${a.action}</code></td><td>${a.targetTable}</td><td>${a.targetId.slice(0,12)}</td></tr>`).join('')
+              }</tbody></table>`
+            : '<p style="color:var(--muted);">No audit entries yet.</p>';
+        }
+      }
+
+      document.querySelectorAll('.adm-tab').forEach((t) => {
+        t.onclick = () => {
+          document.querySelectorAll('.adm-tab').forEach((x) => x.classList.remove('active'));
+          t.classList.add('active');
+          currentTab = t.dataset.tab;
+          renderTab();
+        };
+      });
+      document.getElementById('adm-refresh-btn').onclick = loadAll;
+      loadAll();
+    })();
+  </script>
+</body>
+</html>

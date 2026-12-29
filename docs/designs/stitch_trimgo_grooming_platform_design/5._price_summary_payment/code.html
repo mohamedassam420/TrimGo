@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrimGo — Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#D4A747',
+        'on-gold': '#0D0D0F',
+        'gold-soft': '#261900',
+        'gold-tint': '#FFEFD6',
+        'obsidian': '#0D0D0F',
+        'charcoal': '#1A1D24',
+        'charcoal-elevated': '#2D3038',
+        'cream': '#F7F1E3',
+        'pure-white': '#FFFFFF',
+        'success': '#2E9E5B',
+        'on-success': '#0D0D0F',
+        'success-container': '#00391A',
+        'on-success-container': '#8DF9AC',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'light-primary': '#D4A747',
+        'light-on-primary': '#0D0D0F',
+        'light-surface': '#F7F1E3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#EFE1CC',
+        'light-on-surface': '#0D0D0F',
+        'light-on-surface-muted': '#4E4637',
+        'light-outline': '#D2C5B1',
+        'light-outline-subtle': '#EFE1CC',
+        'dark-primary': '#D4A747',
+        'dark-on-primary': '#0D0D0F',
+        'dark-surface': '#0D0D0F',
+        'dark-surface-container': '#1A1D24',
+        'dark-surface-container-high': '#2D3038',
+        'dark-on-surface': '#F7F1E3',
+        'dark-on-surface-muted': '#A9ABB4',
+        'dark-outline': '#44474F',
+        'dark-outline-subtle': '#2D3038',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-dark-surface flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-dark-outline-subtle">
+      <a href="../barber-selection/BarberSelection.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to barber selection" class="w-touch-target h-touch-target inline-flex items-center justify-center rounded-full bg-dark-surface-container border border-dark-outline-subtle text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Price Summary &amp; Payment</h1>
+      <div class="w-touch-target"></div>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Booking & Location Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="images/image_1.png" alt="Karthik Sundaram" class="w-12 h-12 rounded-full object-cover border border-gold">
+          <div class="flex-1">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Executive Haircut</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">with Karthik Sundaram · Today, 4:30 PM</p>
+          </div>
+        </div>
+        <div class="pt-gutter-sm border-t border-dark-outline-subtle flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-gold text-title-lg" aria-hidden="true">home</span>
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Home · White Town</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">14 Rue Romain Rolland, Puducherry 605001</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Price Summary -->
+      <section class="rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface mb-gutter-xs">Price Breakdown</h2>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">Executive Haircut (45 mins)</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface tabular-nums">₹499</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">Single-use Hygiene Kit</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">Free</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">Doorstep Travel Fee</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface tabular-nums">₹49</span>
+        </div>
+        <div class="pt-gutter-sm mt-gutter-xs border-t border-dark-outline-subtle flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Total Payable</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tabular-nums">₹548</span>
+        </div>
+      </section>
+
+      <!-- Payment Methods -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Payment Method</h2>
+
+        <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Payment method">
+          <button type="button" onclick="selectPay(0)" id="pay-0" class="min-h-touch-target rounded-lg bg-dark-surface-container border-2 border-gold p-gutter-lg flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">qr_code_2</span>
+              <div class="text-left">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">UPI (GPay, PhonePe, BHIM)</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">Instant zero-fee confirmation</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-gold" aria-hidden="true">radio_button_checked</span>
+          </button>
+
+          <button type="button" onclick="selectPay(1)" id="pay-1" class="min-h-touch-target rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-lg flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">credit_card</span>
+              <div class="text-left">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Credit or Debit Card</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">Visa, Mastercard, RuPay</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-dark-on-surface-muted" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <button type="button" onclick="selectPay(2)" id="pay-2" class="min-h-touch-target rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-lg flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">account_balance_wallet</span>
+              <div class="text-left">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Paytm / PhonePe Wallet</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">One-tap wallet debit</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-dark-on-surface-muted" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <button type="button" onclick="selectPay(3)" id="pay-3" class="min-h-touch-target rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-lg flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">payments</span>
+              <div class="text-left">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Cash After Service</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">Pay directly once grooming is complete</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-dark-on-surface-muted" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Confirm & Pay Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-dark-surface-container border-t border-dark-outline-subtle px-page-margin py-gutter-md z-20">
+      <a href="../booking-confirmation/BookingConfirmation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch-target w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-gold text-on-gold font-headline text-label-lg hover:bg-gold-tint tabular-nums">
+        <span data-design-text-token="label-lg">Confirm &amp; Pay ₹548</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    function selectPay(idx) {
+      for (var i = 0; i < 4; i++) {
+        var el = document.getElementById('pay-' + i);
+        var icons = el.querySelectorAll('.material-symbols-outlined');
+        var radioIcon = icons[icons.length - 1];
+        if (i === idx) {
+          el.className = 'min-h-touch-target rounded-lg bg-dark-surface-container border-2 border-gold p-gutter-lg flex items-center justify-between';
+          radioIcon.textContent = 'radio_button_checked';
+          radioIcon.className = 'material-symbols-outlined text-gold';
+        } else {
+          el.className = 'min-h-touch-target rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-lg flex items-center justify-between';
+          radioIcon.textContent = 'radio_button_unchecked';
+          radioIcon.className = 'material-symbols-outlined text-dark-on-surface-muted';
+        }
+      }
+    }
+  </script>
+
+
+</body></html>

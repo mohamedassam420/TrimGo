@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrimGo — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#0D0D0F',
+        'charcoal': '#1A1D24',
+        'gold': '#D4A747',
+        'gold-soft': '#EFC05D',
+        'gold-muted': '#977112',
+        'gold-container': '#402D00',
+        'cream': '#F7F1E3',
+        'cream-muted': '#D2C5B1',
+        'success': '#2E9E5B',
+        'on-success': '#00210D',
+        'success-container': '#00391A',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#68000C',
+        'primary': '#D4A747',
+        'on-primary': '#0D0D0F',
+        'light-surface': '#F7F1E3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#EFE1CC',
+        'light-on-surface': '#0D0D0F',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D2C5B1',
+        'dark-surface': '#0D0D0F',
+        'dark-surface-container': '#1A1D24',
+        'dark-surface-container-high': '#2D3038',
+        'dark-on-surface': '#F7F1E3',
+        'dark-on-surface-variant': '#A9ABB4',
+        'dark-outline': '#74777F',
+        'dark-outline-variant': '#2D3038',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '200ms',
+        'card-lift': '250ms',
+        'icon-turn': '320ms',
+        'celebrate': '380ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'card-lift': '0ms',
+        'icon-turn': '0ms',
+        'celebrate': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'icon-turn': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'celebrate': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .hero-tilt-stage { perspective: 900px; }
+    .hero-tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .service-icon-3d {
+      transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .service-btn[aria-pressed="true"] .service-icon-3d {
+      transform: rotateY(180deg) scale(1.06);
+    }
+    html[data-reduce-motion="true"] .hero-tilt-card,
+    html[data-reduce-motion="true"] .service-icon-3d {
+      transition: none !important;
+      transform: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-tilt-card, .service-icon-3d { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased pb-24">
+  <!-- Shared Top App Bar -->
+  <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+      <button type="button" class="flex items-center gap-2 text-left">
+        <span class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">location_on</span>
+        </span>
+        <div>
+          <span class="font-label text-label-sm text-primary block" data-design-text-token="label-sm">DOORSTEP IN</span>
+          <span class="font-title text-title-md text-dark-on-surface flex items-center gap-1" data-design-text-token="title-md">
+            White Town, Puducherry
+            <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+          </span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="reduceMotionBtn" type="button" aria-pressed="false" aria-label="Toggle 3D motion" class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant flex items-center justify-center text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">3d_rotation</span>
+        </button>
+        <button type="button" aria-label="Notifications" class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant flex items-center justify-center text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-page-margin pt-gutter-md flex flex-col gap-section">
+    <!-- 3D Tilt Hero Card -->
+    <section class="hero-tilt-stage">
+      <div id="heroCard" class="hero-tilt-card relative rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container shadow-2xl">
+        <img src="images/image_1.png" alt="Luxury barber tools in warm golden lighting" class="w-full h-48 object-cover opacity-65">
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent"></div>
+        <div class="relative -mt-36 p-5 flex flex-col gap-3">
+          <span class="self-start rounded-full bg-dark-surface-container border border-primary text-primary px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">
+            ZERO WAIT • PUDUCHERRY
+          </span>
+          <h1 class="font-display text-display-lg-mobile text-dark-on-surface text-balance" data-design-text-token="display-lg-mobile">
+            Master Barber at Your Door in 30 Mins
+          </h1>
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <span class="font-body text-body-sm text-cream-muted tabular-nums" data-design-text-token="body-sm">Starts at ₹299</span>
+            <a href="../barber-slot-selection/BarberSlotSelection.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-1.5 rounded-md bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg transition-transform duration-press ease-press active:scale-95">
+              <span data-design-text-token="label-lg">Book Now</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glossy 3D Service Icons that turn when selected -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Choose a Service</h2>
+        <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Tap to select</span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2.5">
+        <button type="button" aria-pressed="true" class="service-btn rounded-lg bg-dark-surface-container border border-primary p-3 flex flex-col items-center gap-2 transition-transform duration-press ease-press active:scale-95">
+          <div class="service-icon-3d w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-md">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">content_cut</span>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface text-center" data-design-text-token="label-sm">Haircut</span>
+        </button>
+
+        <button type="button" aria-pressed="false" class="service-btn rounded-lg bg-dark-surface-container border border-dark-outline-variant p-3 flex flex-col items-center gap-2 transition-transform duration-press ease-press active:scale-95">
+          <div class="service-icon-3d w-11 h-11 rounded-md bg-dark-surface-container-high text-primary flex items-center justify-center shadow-md">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">face_retouching_natural</span>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface text-center" data-design-text-token="label-sm">Beard</span>
+        </button>
+
+        <button type="button" aria-pressed="false" class="service-btn rounded-lg bg-dark-surface-container border border-dark-outline-variant p-3 flex flex-col items-center gap-2 transition-transform duration-press ease-press active:scale-95">
+          <div class="service-icon-3d w-11 h-11 rounded-md bg-dark-surface-container-high text-primary flex items-center justify-center shadow-md">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">spa</span>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface text-center" data-design-text-token="label-sm">Shave</span>
+        </button>
+
+        <button type="button" aria-pressed="false" class="service-btn rounded-lg bg-dark-surface-container border border-dark-outline-variant p-3 flex flex-col items-center gap-2 transition-transform duration-press ease-press active:scale-95">
+          <div class="service-icon-3d w-11 h-11 rounded-md bg-dark-surface-container-high text-primary flex items-center justify-center shadow-md">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface text-center" data-design-text-token="label-sm">Combo</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Featured Barbers in Puducherry -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Nearby Master Barbers</h2>
+        <a href="../barber-slot-selection/BarberSlotSelection.html" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">View All</a>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <!-- Barber 1 -->
+        <a href="../barber-slot-selection/BarberSlotSelection.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 shadow-lg transition-transform duration-card-lift ease-card-lift hover:-translate-y-0.5 active:scale-95 flex items-center gap-4">
+          <img src="images/image_2.png" alt="Arjun Sundaram" class="w-16 h-16 rounded-md object-cover border border-primary">
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Arjun Sundaram</h3>
+              <span class="rounded-full bg-success-container border border-success text-cream px-2.5 py-0.5 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4.9 ★</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Skin Fade &amp; Beard Sculpt • 1.2 km</p>
+            <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">Next slot: 5:30 PM • ₹499</span>
+          </div>
+        </a>
+
+        <!-- Barber 2 -->
+        <a href="../barber-slot-selection/BarberSlotSelection.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 shadow-lg transition-transform duration-card-lift ease-card-lift hover:-translate-y-0.5 active:scale-95 flex items-center gap-4">
+          <img src="images/image_3.png" alt="Vikram Rajendran" class="w-16 h-16 rounded-md object-cover border border-dark-outline-variant">
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Vikram Rajendran</h3>
+              <span class="rounded-full bg-dark-surface-container-high text-dark-on-surface px-2.5 py-0.5 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4.8 ★</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Royal Hot-Towel Shave • 1.8 km</p>
+            <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">Next slot: 6:15 PM • ₹449</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Bottom Navigation -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container border-t border-dark-outline-variant">
+    <div class="max-w-md mx-auto grid grid-cols-4 py-2">
+      <a href="../customer-home/CustomerHome.html" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../barber-slot-selection/BarberSlotSelection.html" class="flex flex-col items-center gap-0.5 py-1 text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Book</span>
+      </a>
+      <a href="../booking-tracking/BookingTracking.html" class="flex flex-col items-center gap-0.5 py-1 text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">near_me</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Track</span>
+      </a>
+      <a href="../otp-login/OtpLogin.html" class="flex flex-col items-center gap-0.5 py-1 text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    // 3D Hero tilt following pointer
+    const heroCard = document.getElementById('heroCard');
+    heroCard.addEventListener('pointermove', (e) => {
+      if (document.documentElement.getAttribute('data-reduce-motion') === 'true') return;
+      const rect = heroCard.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
+      heroCard.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`;
+    });
+    heroCard.addEventListener('pointerleave', () => {
+      heroCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    // Glossy 3D service icon turn on select
+    const serviceBtns = document.querySelectorAll('.service-btn');
+    serviceBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        serviceBtns.forEach(b => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('border-primary');
+          b.classList.add('border-dark-outline-variant');
+          b.querySelector('.service-icon-3d').classList.remove('bg-primary', 'text-on-primary');
+          b.querySelector('.service-icon-3d').classList.add('bg-dark-surface-container-high', 'text-primary');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.remove('border-dark-outline-variant');
+        btn.classList.add('border-primary');
+        btn.querySelector('.service-icon-3d').classList.remove('bg-dark-surface-container-high', 'text-primary');
+        btn.querySelector('.service-icon-3d').classList.add('bg-primary', 'text-on-primary');
+      });
+    });
+
+    document.getElementById('reduceMotionBtn').addEventListener('click', (e) => {
+      const reduced = document.documentElement.getAttribute('data-reduce-motion') === 'true';
+      document.documentElement.setAttribute('data-reduce-motion', reduced ? 'false' : 'true');
+      e.currentTarget.setAttribute('aria-pressed', reduced ? 'false' : 'true');
+    });
+  </script>
+
+
+</body></html>

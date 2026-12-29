@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrimGo — Barber Partner Dashboard | Puducherry</title>
+  <link rel="icon" type="image/jpeg" href="/assets/trimgo-logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .portal-wrap { padding: 30px 24px 90px; max-width: 1180px; margin: 0 auto; }
+    .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 28px; }
+    .kpi-card { background: var(--charcoal); border: 1px solid var(--outline); border-radius: 18px; padding: 18px; }
+    .kpi-card small { color: var(--muted); font-size: 12px; display: block; margin-bottom: 6px; }
+    .kpi-card strong { font-family: 'Poppins', sans-serif; font-size: 26px; color: var(--gold-bright); }
+    .panel-box { background: linear-gradient(165deg, #1a1e28 0%, #12151b 100%); border: 1px solid var(--outline); border-radius: 20px; padding: 22px; margin-bottom: 22px; }
+    .job-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px; border-radius: 14px; background: var(--obsidian); border: 1px solid var(--outline); margin-top: 10px; }
+    .status-chip { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; background: rgba(212,167,71,0.16); color: var(--gold-bright); }
+    .status-chip.ok { background: var(--success-bg); color: var(--success-fg); }
+    .status-chip.warn { background: rgba(214,69,69,0.2); color: #ff8c8c; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/home" class="brand">
+        <span class="brand-mark brand-mark-img"><img src="/assets/trimgo-logo.jpg" alt="TrimGo" /></span>
+        <div><div class="brand-name">TrimGo</div><div class="brand-city">Barber Partner Portal</div></div>
+      </a>
+      <nav class="nav-links">
+        <a href="/home">Customer Home</a>
+        <a href="/barber" style="color:var(--gold-bright);">Barber App</a>
+        <a href="/admin">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-open-ai="How do barber commissions and verification work?">
+          <span class="material-symbols-outlined" style="font-size:16px;color:var(--gold);">auto_awesome</span>Ask AI
+        </button>
+        <a href="/" class="btn btn-gold btn-sm">Switch Role</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+      <div>
+        <h1 style="margin:0 0 4px;">Barber Partner Dashboard</h1>
+        <p style="margin:0;color:var(--muted);">Manage verification, availability, live doorstep jobs, GPS ETA, and payouts.</p>
+      </div>
+      <div id="barber-status-actions" style="display:flex;align-items:center;gap:10px;">
+        <span id="verify-badge" class="status-chip">CHECKING</span>
+        <button id="toggle-online-btn" type="button" class="btn btn-gold btn-sm" disabled>Go Online</button>
+      </div>
+    </div>
+
+    <div id="barber-auth-gate" class="panel-box" style="margin-top:20px;" hidden>
+      <h3 style="margin:0 0 8px;">Sign in as a Barber</h3>
+      <p style="margin:0 0 14px;color:var(--muted);">Use phone OTP on the Barber tab at login. Dev verified barber phone: <code>9842300112</code> (Karthik Sundaram) · Pending barber: <code>9842300115</code> (Senthil Kumar).</p>
+      <a href="/" class="btn btn-gold btn-sm">Open Barber Login</a>
+    </div>
+
+    <div id="barber-app-body" hidden>
+      <div class="portal-grid">
+        <div class="kpi-card"><small>Completed Jobs</small><strong id="kpi-jobs">0</strong></div>
+        <div class="kpi-card"><small>Your Net Earnings</small><strong id="kpi-earnings">₹0</strong></div>
+        <div class="kpi-card"><small>Platform Commission (20%)</small><strong id="kpi-comm">₹0</strong></div>
+        <div class="kpi-card"><small>Service Area</small><strong id="kpi-area" style="font-size:20px;">White Town</strong></div>
+      </div>
+
+      <section class="panel-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-size:18px;">Active &amp; Recent Jobs</h2>
+          <button id="refresh-jobs-btn" type="button" class="btn btn-ghost btn-sm">Refresh</button>
+        </div>
+        <div id="barber-jobs-list"></div>
+      </section>
+
+      <section class="panel-box">
+        <h2 style="margin:0 0 6px;font-size:18px;">Encrypted ID Verification Vault (AES-256-GCM)</h2>
+        <p style="margin:0 0 14px;color:var(--muted);font-size:13px;">Documents are encrypted before storage in the private <code>verification-docs</code> vault; only the last 4 digits are retained.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <select id="b-doc-type" class="input" style="max-width:220px;">
+            <option value="aadhaar">Aadhaar Card</option>
+            <option value="pan">PAN Card</option>
+            <option value="driving_license">Driving License</option>
+            <option value="hygiene_certificate">Hygiene Certificate</option>
+          </select>
+          <input id="b-doc-last4" class="input" maxlength="4" placeholder="Last 4 digits" style="max-width:140px;" />
+          <input id="b-doc-file" class="input" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" style="max-width:260px;" />
+          <button id="b-doc-upload-btn" type="button" class="btn btn-gold btn-sm">Encrypt &amp; Upload</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/api.js"></script>
+  <script src="/chatbot.js"></script>
+  <script>
+    (async function () {
+      const API = window.TrimGoAPI;
+      const inr = (p) => '₹' + Math.round((p || 0) / 100).toLocaleString('en-IN');
+      const toast = (m) => { const el = document.getElementById('toast'); el.textContent = m; el.hidden = false; setTimeout(() => el.hidden = true, 3500); };
+
+      let profile = null;
+      async function load() {
+        if (!API.getToken()) { document.getElementById('barber-auth-gate').hidden = false; return; }
+        try {
+          const boot = await API.bootstrap();
+          if (!boot.user || boot.user.role !== 'barber') {
+            document.getElementById('barber-auth-gate').hidden = false;
+            return;
+          }
+          profile = boot.barberProfile;
+          document.getElementById('barber-auth-gate').hidden = true;
+          document.getElementById('barber-app-body').hidden = false;
+
+          const vBadge = document.getElementById('verify-badge');
+          vBadge.textContent = (profile.verificationStatus || 'pending').toUpperCase();
+          vBadge.className = 'status-chip ' + (profile.verificationStatus === 'approved' ? 'ok' : 'warn');
+
+          const onlineBtn = document.getElementById('toggle-online-btn');
+          onlineBtn.disabled = profile.verificationStatus !== 'approved';
+          onlineBtn.textContent = profile.isOnline ? 'Go Offline' : 'Go Online';
+
+          document.getElementById('kpi-jobs').textContent = profile.completedJobsCount || 0;
+          document.getElementById('kpi-area').textContent = profile.serviceArea || 'Puducherry';
+
+          const earn = await API.getBarberEarnings();
+          document.getElementById('kpi-earnings').textContent = inr(earn.totalPayoutPaise);
+          document.getElementById('kpi-comm').textContent = inr(earn.totalCommissionPaise);
+
+          const bookings = await API.listBookings();
+          const listEl = document.getElementById('barber-jobs-list');
+          if (!bookings.bookings.length) {
+            listEl.innerHTML = '<p style="color:var(--muted);margin:14px 0 0;">No bookings assigned yet. Stay online to receive doorstep requests!</p>';
+          } else {
+            listEl.innerHTML = bookings.bookings.map((b) => {
+              let btns = '';
+              if (b.status === 'requested') {
+                btns = `<button class="btn btn-gold btn-sm" data-act="accepted" data-id="${b.id}">Accept</button>
+                        <button class="btn btn-ghost btn-sm" data-act="rejected" data-id="${b.id}">Reject</button>`;
+              } else if (b.status === 'accepted') {
+                btns = `<button class="btn btn-gold btn-sm" data-act="on_the_way" data-id="${b.id}">Start Travel</button>`;
+              } else if (b.status === 'on_the_way') {
+                btns = `<button class="btn btn-ghost btn-sm" data-gps="${b.id}">Push Live GPS</button>
+                        <button class="btn btn-gold btn-sm" data-act="in_service" data-id="${b.id}">Start Service</button>`;
+              } else if (b.status === 'in_service') {
+                btns = `<button class="btn btn-gold btn-sm" data-act="completed" data-id="${b.id}">Complete Job</button>`;
+              }
+              return `<div class="job-row">
+                <div>
+                  <strong>#${b.code} · ${b.itemName}</strong>
+                  <div style="font-size:12px;color:var(--muted);">${b.dateLabel}, ${b.slot} · ${b.area} · ${inr(b.totalPaise)}</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <span class="status-chip">${b.status.replace(/_/g,' ')}</span>
+                  ${btns}
+                </div>
+              </div>`;
+            }).join('');
+
+            listEl.querySelectorAll('[data-act]').forEach((btn) => {
+              btn.onclick = async () => {
+                try {
+                  await API.updateBookingStatus(btn.dataset.id, btn.dataset.act);
+                  toast(`Job updated to ${btn.dataset.act.replace(/_/g,' ')}`);
+                  load();
+                } catch (e) { toast(e.message); }
+              };
+            });
+            listEl.querySelectorAll('[data-gps]').forEach((btn) => {
+              btn.onclick = async () => {
+                try {
+                  const res = await API.pushBookingLocation(btn.dataset.gps, 11.9365, 79.8250, 90);
+                  toast(`Live ETA updated: ${res.location.etaMins} mins (${res.location.distanceKm} km)`);
+                } catch (e) { toast(e.message); }
+              };
+            });
+          }
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+
+      document.getElementById('toggle-online-btn').onclick = async () => {
+        try {
+          const res = await API.toggleBarberOnline(!profile.isOnline);
+          toast(res.isOnline ? 'You are now ONLINE for doorstep bookings!' : 'You are now Offline.');
+          load();
+        } catch (e) { toast(e.message); }
+      };
+      document.getElementById('refresh-jobs-btn').onclick = load;
+      document.getElementById('b-doc-upload-btn').onclick = async () => {
+        const docType = document.getElementById('b-doc-type').value;
+        const last4 = document.getElementById('b-doc-last4').value.trim() || '1234';
+        const f = document.getElementById('b-doc-file').files?.[0];
+        let contentBase64 = btoa(`TRIMGO-ID-${docType}-${Date.now()}`);
+        let mimeType = 'application/pdf';
+        if (f) {
+          mimeType = f.type || 'image/jpeg';
+          contentBase64 = await new Promise((r) => { const rd = new FileReader(); rd.onload = () => r(String(rd.result).split(',')[1] || ''); rd.readAsDataURL(f); });
+        }
+        try {
+          await API.uploadBarberDoc({ docType, mimeType, contentBase64, docNumberLast4: last4, acceptHygienePledge: true });
+          toast('Document encrypted (AES-256-GCM) & submitted for admin review.');
+          load();
+        } catch (e) { toast(e.message); }
+      };
+      load();
+    })();
+  </script>
+</body>
+</html>

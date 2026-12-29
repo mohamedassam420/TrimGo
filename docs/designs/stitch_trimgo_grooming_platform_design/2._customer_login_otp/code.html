@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrimGo — Customer Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#D4A747',
+        'on-gold': '#0D0D0F',
+        'gold-soft': '#261900',
+        'gold-tint': '#FFEFD6',
+        'obsidian': '#0D0D0F',
+        'charcoal': '#1A1D24',
+        'charcoal-elevated': '#2D3038',
+        'cream': '#F7F1E3',
+        'pure-white': '#FFFFFF',
+        'success': '#2E9E5B',
+        'on-success': '#0D0D0F',
+        'success-container': '#00391A',
+        'on-success-container': '#8DF9AC',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'light-primary': '#D4A747',
+        'light-on-primary': '#0D0D0F',
+        'light-surface': '#F7F1E3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#EFE1CC',
+        'light-on-surface': '#0D0D0F',
+        'light-on-surface-muted': '#4E4637',
+        'light-outline': '#D2C5B1',
+        'light-outline-subtle': '#EFE1CC',
+        'dark-primary': '#D4A747',
+        'dark-on-primary': '#0D0D0F',
+        'dark-surface': '#0D0D0F',
+        'dark-surface-container': '#1A1D24',
+        'dark-surface-container-high': '#2D3038',
+        'dark-on-surface': '#F7F1E3',
+        'dark-on-surface-muted': '#A9ABB4',
+        'dark-outline': '#44474F',
+        'dark-outline-subtle': '#2D3038',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <main class="min-h-[884px] max-w-md mx-auto bg-dark-surface flex flex-col justify-between px-page-margin py-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between">
+      <a href="../splash-onboarding/SplashOnboarding.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to onboarding" class="w-touch-target h-touch-target inline-flex items-center justify-center rounded-full bg-dark-surface-container border border-dark-outline-subtle text-dark-on-surface hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-12 h-9 rounded-sm overflow-hidden border border-gold bg-dark-surface flex items-center justify-center shrink-0">
+          <img src="/assets/trimgo-logo.jpg" alt="TrimGo Logo" class="w-full h-full object-cover" />
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">TrimGo</span>
+      </div>
+      <div class="w-touch-target"></div>
+    </header>
+
+    <!-- Step 1: Mobile Login -->
+    <section id="step-mobile" class="flex-1 flex flex-col justify-center gap-gutter-xl py-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface">
+          Welcome to TrimGo
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">
+          Enter your Indian mobile number to book verified barbers in Puducherry.
+        </p>
+      </div>
+
+      <form onsubmit="goToOtp(event)" class="flex flex-col gap-gutter-lg">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Mobile number</span>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="min-h-touch-target px-gutter-md rounded-md bg-dark-surface-container border border-dark-outline flex items-center font-body text-body-lg text-gold tabular-nums">
+              +91
+            </span>
+            <input id="phone-input" type="tel" inputmode="numeric" maxlength="10" value="9842311045" placeholder="98423 11045" class="min-h-touch-target flex-1 rounded-md bg-dark-surface-container border border-dark-outline px-4 py-3 text-body-lg text-dark-on-surface tabular-nums placeholder:text-dark-on-surface-muted focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none">
+          </div>
+          <span id="phone-error" role="alert" data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container" hidden>
+            Please enter a valid 10-digit mobile number.
+          </span>
+        </label>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch-target w-full inline-flex items-center justify-center px-6 py-3 rounded-md bg-gold text-on-gold font-headline text-label-lg transition-colors duration-state-change hover:bg-gold-tint">
+          <span data-design-text-token="label-lg">Send OTP</span>
+        </button>
+      </form>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="h-px flex-1 bg-dark-outline-subtle"></div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">or</span>
+        <div class="h-px flex-1 bg-dark-outline-subtle"></div>
+      </div>
+
+      <a href="../customer-home/CustomerHome.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-touch-target w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-dark-surface-container border border-dark-outline text-dark-on-surface font-headline text-label-lg hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_circle</span>
+        <span data-design-text-token="label-lg">Continue with Google</span>
+      </a>
+    </section>
+
+    <!-- Step 2: 6-Digit OTP Verification -->
+    <section id="step-otp" class="flex-1 flex flex-col justify-center gap-gutter-xl py-gutter-xl" hidden>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface">
+          Verify your number
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">
+          Enter the 6-digit code sent to <span id="otp-phone-display" class="text-dark-on-surface font-medium tabular-nums">+91 9842311045</span>.
+          <button type="button" onclick="backToMobile()" class="text-gold underline ml-1">Change number</button>
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-6 gap-gutter-sm" role="group" aria-label="6-digit OTP">
+          <input type="text" inputmode="numeric" maxlength="1" value="4" class="min-h-touch-target text-center rounded-md bg-dark-surface-container border border-gold text-title-lg font-title text-dark-on-surface tabular-nums focus:ring-1 focus:ring-gold focus:outline-none">
+          <input type="text" inputmode="numeric" maxlength="1" value="8" class="min-h-touch-target text-center rounded-md bg-dark-surface-container border border-gold text-title-lg font-title text-dark-on-surface tabular-nums focus:ring-1 focus:ring-gold focus:outline-none">
+          <input type="text" inputmode="numeric" maxlength="1" value="2" class="min-h-touch-target text-center rounded-md bg-dark-surface-container border border-gold text-title-lg font-title text-dark-on-surface tabular-nums focus:ring-1 focus:ring-gold focus:outline-none">
+          <input type="text" inputmode="numeric" maxlength="1" value="9" class="min-h-touch-target text-center rounded-md bg-dark-surface-container border border-gold text-title-lg font-title text-dark-on-surface tabular-nums focus:ring-1 focus:ring-gold focus:outline-none">
+          <input type="text" inputmode="numeric" maxlength="1" value="1" class="min-h-touch-target text-center rounded-md bg-dark-surface-container border border-gold text-title-lg font-title text-dark-on-surface tabular-nums focus:ring-1 focus:ring-gold focus:outline-none">
+          <input type="text" inputmode="numeric" maxlength="1" value="6" class="min-h-touch-target text-center rounded-md bg-dark-surface-container border border-gold text-title-lg font-title text-dark-on-surface tabular-nums focus:ring-1 focus:ring-gold focus:outline-none">
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted tabular-nums">Resend code in 00:24</span>
+          <button type="button" onclick="toggleOtpError()" class="text-label-md font-label text-gold hover:underline">
+            Preview wrong code state
+          </button>
+        </div>
+
+        <div id="otp-error-banner" role="alert" class="rounded-md bg-error-container border border-error p-gutter-md flex items-center gap-gutter-sm" hidden>
+          <span class="material-symbols-outlined text-on-error-container" aria-hidden="true">error</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container">Incorrect or expired OTP. Please check the SMS and try again.</span>
+        </div>
+
+        <button type="button" onclick="goToProfile()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch-target w-full inline-flex items-center justify-center px-6 py-3 rounded-md bg-gold text-on-gold font-headline text-label-lg hover:bg-gold-tint">
+          <span data-design-text-token="label-lg">Verify &amp; Continue</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 3: New User Profile & Location Permission -->
+    <section id="step-profile" class="flex-1 flex flex-col justify-center gap-gutter-lg py-gutter-lg" hidden>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface">
+          Complete your profile
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">
+          Tell us who we’re grooming and where to send your barber.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-dark-surface-container border border-dark-outline flex items-center justify-center text-gold">
+          <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">add_a_photo</span>
+        </div>
+        <div>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Profile photo</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">Optional · Helps your barber greet you</p>
+        </div>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Full name</span>
+        <input type="text" value="Arjun Narayanan" class="min-h-touch-target w-full rounded-md bg-dark-surface-container border border-dark-outline px-4 py-3 text-body-lg text-dark-on-surface focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Email (optional)</span>
+        <input type="email" placeholder="arjun@pondy.in" class="min-h-touch-target w-full rounded-md bg-dark-surface-container border border-dark-outline px-4 py-3 text-body-lg text-dark-on-surface placeholder:text-dark-on-surface-muted focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none">
+      </label>
+
+      <div class="rounded-lg bg-dark-surface-container border border-dark-outline-subtle p-gutter-lg flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">location_on</span>
+        <div class="flex-1">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Enable Puducherry Location</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">Matches you with verified barbers closest to your home or office.</p>
+        </div>
+      </div>
+
+      <a href="../customer-home/CustomerHome.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch-target w-full inline-flex items-center justify-center px-6 py-3 rounded-md bg-gold text-on-gold font-headline text-label-lg hover:bg-gold-tint">
+        <span data-design-text-token="label-lg">Allow Location &amp; Start</span>
+      </a>
+    </section>
+
+    <!-- Legal Footer -->
+    <footer class="pt-gutter-md text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted text-balance">
+        By continuing, you agree to TrimGo’s
+        <a href="#terms" class="text-gold underline">Terms</a> and
+        <a href="#privacy" class="text-gold underline">Privacy Policy</a>.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    function goToOtp(e) {
+      e.preventDefault();
+      var phone = document.getElementById('phone-input').value.trim();
+      var err = document.getElementById('phone-error');
+      if (phone.length < 10) {
+        err.removeAttribute('hidden');
+        return;
+      }
+      err.setAttribute('hidden', '');
+      document.getElementById('otp-phone-display').textContent = '+91 ' + phone;
+      document.getElementById('step-mobile').setAttribute('hidden', '');
+      document.getElementById('step-otp').removeAttribute('hidden');
+    }
+    function backToMobile() {
+      document.getElementById('step-otp').setAttribute('hidden', '');
+      document.getElementById('step-mobile').removeAttribute('hidden');
+    }
+    function toggleOtpError() {
+      var b = document.getElementById('otp-error-banner');
+      if (b.hasAttribute('hidden')) b.removeAttribute('hidden');
+      else b.setAttribute('hidden', '');
+    }
+    function goToProfile() {
+      document.getElementById('step-otp').setAttribute('hidden', '');
+      document.getElementById('step-profile').removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

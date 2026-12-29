@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrimGo — Sign In | Customer, Barber &amp; Admin</title>
+  <link rel="icon" type="image/jpeg" href="/assets/trimgo-logo.jpg" />
+  <link rel="apple-touch-icon" href="/assets/trimgo-logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="login-page-body">
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark brand-mark-img">
+          <img src="/assets/trimgo-logo.jpg" alt="TrimGo — Grooming at Your Doorstep" />
+        </span>
+        <div>
+          <div class="brand-name">TrimGo</div>
+          <div class="brand-city">Puducherry</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="/home" class="btn btn-ghost btn-sm">
+          <span>Explore Services</span>
+          <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container login-shell">
+    <!-- Left Column: Live Interactive 3D Pro Clipper Studio -->
+    <section class="login-3d-panel" aria-label="Interactive 3D TrimGo Pro Clipper Studio">
+      <canvas id="hero-3d-canvas"></canvas>
+      <div id="css-3d-fallback" class="css-3d-fallback" hidden>
+        <div class="pole-scene">
+          <div class="pole-orb"></div>
+          <div class="pole-cap"></div>
+          <div class="pole-glass"><div class="pole-stripes"></div></div>
+          <div class="pole-cap"></div>
+        </div>
+      </div>
+
+      <div class="login-3d-overlay">
+        <div class="login-3d-hud-top">
+          <span class="hud-pill"><span class="live-dot"></span>Live 3D Studio · Real Macro</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="hud-pill hud-interactive" data-open-ai="" style="border:1px solid rgba(212,167,71,0.55);background:rgba(212,167,71,0.18);color:var(--gold-bright);font-weight:600;font-family:inherit;" title="Open TrimGo AI Assistant">
+              <span class="material-symbols-outlined" style="font-size:14px;color:var(--gold);">auto_awesome</span>
+              <span>Ask AI</span>
+            </button>
+            <button type="button" id="toggle-3d-motion" class="hud-pill hud-interactive" title="Toggle reduce motion">
+              <span class="material-symbols-outlined" style="font-size:14px;color:var(--gold);">motion_photos_on</span>
+              <span>Motion: On</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-3d-bottom">
+          <h2>Premium Grooming.<br />At Your Doorstep.</h2>
+          <p>Sign in to book ID-verified master barbers across Puducherry with live tracking and transparent upfront pricing.</p>
+          <div class="login-3d-controls-row">
+            <div class="cam-pills hud-interactive" role="group" aria-label="3D real studio views">
+              <button type="button" class="cam-btn active" data-cam-preset="auto">Auto Tour</button>
+              <button type="button" class="cam-btn" data-cam-preset="clipper">Pro Clipper</button>
+              <button type="button" class="cam-btn" data-cam-preset="kit">Grooming Kit</button>
+              <button type="button" class="cam-btn" data-cam-preset="chair">Studio Chair</button>
+            </div>
+            <div class="login-trust-row">
+              <span><span class="material-symbols-outlined">lock</span>5-min OTP</span>
+              <span><span class="material-symbols-outlined">shield</span>Verified IDs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Multi-Role Auth Form -->
+    <section class="login-card-panel">
+      <div class="login-card tilt-card">
+        <div class="login-head" style="text-align:center;">
+          <div style="width:140px;height:94px;margin:0 auto 14px;border-radius:14px;overflow:hidden;border:1px solid rgba(212,167,71,0.55);box-shadow:0 12px 30px rgba(212,167,71,0.22);background:#0D0D0F;">
+            <img src="/assets/trimgo-logo.jpg" alt="TrimGo — Grooming at Your Doorstep" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+          <h1>Welcome to TrimGo</h1>
+          <p>Sign in with your role to continue to Puducherry's doorstep grooming platform.</p>
+        </div>
+
+        <!-- Role Tabs -->
+        <div class="role-tabs" role="tablist" aria-label="Account role">
+          <button type="button" class="role-tab active" data-role="customer">
+            <span class="material-symbols-outlined">person</span>Customer
+          </button>
+          <button type="button" class="role-tab" data-role="barber">
+            <span class="material-symbols-outlined">content_cut</span>Barber
+          </button>
+          <button type="button" class="role-tab" data-role="admin">
+            <span class="material-symbols-outlined">admin_panel_settings</span>Admin
+          </button>
+        </div>
+
+        <!-- Active Session Banner (if already logged in) -->
+        <div id="active-session-box" class="session-banner" hidden>
+          <div>
+            <strong id="session-user-name">Signed in</strong>
+            <small id="session-user-meta"></small>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a href="/home" class="btn btn-gold btn-sm">Open Home</a>
+            <button id="session-logout-btn" type="button" class="btn btn-ghost btn-sm">Logout</button>
+          </div>
+        </div>
+
+        <!-- CUSTOMER & BARBER PHONE OTP FLOW -->
+        <div id="phone-auth-section">
+          <div id="step-phone">
+            <label class="field-label" for="login-phone-input">Indian Mobile Number</label>
+            <div class="phone-row">
+              <div class="input prefix-box">+91</div>
+              <input id="login-phone-input" class="input" type="tel" inputmode="numeric" maxlength="10" value="9842311045" placeholder="98423 11045" />
+            </div>
+            <p id="phone-err" class="field-error" hidden>Please enter a valid 10-digit Indian mobile number (starts with 6–9).</p>
+
+            <button id="page-send-otp-btn" type="button" class="btn btn-gold btn-block" style="margin-top:14px;">
+              <span>Send 6-Digit OTP</span>
+              <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+            </button>
+
+            <div id="google-divider" class="or-divider"><span>or</span></div>
+            <button id="page-google-btn" type="button" class="btn btn-ghost btn-block">
+              <span class="material-symbols-outlined" style="font-size:18px;">account_circle</span>
+              <span>Continue with Google</span>
+            </button>
+          </div>
+
+          <div id="step-otp" hidden>
+            <p class="step-desc">
+              Enter the 6-digit code sent to <strong id="page-otp-phone" style="color:var(--cream);">+91 9842311045</strong>.
+              <button id="change-phone-btn" type="button" class="link-btn">Change</button>
+            </p>
+            <div class="otp-grid" role="group" aria-label="6-digit OTP">
+              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="4" />
+              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="8" />
+              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="2" />
+              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="9" />
+              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="1" />
+              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="6" />
+            </div>
+
+            <div class="otp-meta-row">
+              <span id="page-otp-expiry">Expires in 05:00</span>
+              <span id="page-otp-attempts">Attempts: 0/5</span>
+              <button id="page-resend-btn" type="button" class="chip" style="padding:4px 10px;font-size:11px;" disabled>Resend in 30s</button>
+            </div>
+
+            <div id="page-otp-err" class="alert-error" hidden></div>
+
+            <button id="page-verify-otp-btn" type="button" class="btn btn-gold btn-block" style="margin-top:14px;">Verify &amp; Continue</button>
+          </div>
+
+          <!-- Customer Profile Step -->
+          <div id="step-customer-profile" hidden>
+            <h3 style="margin:0 0 6px;">Complete Your Profile</h3>
+            <p class="step-desc">Tell us who we're grooming and confirm your Puducherry area.</p>
+            <label class="field-label" for="cust-name-input">Full Name</label>
+            <input id="cust-name-input" class="input" type="text" value="Arjun Narayanan" style="margin-bottom:12px;" />
+            <label class="field-label" for="cust-email-input">Email (Optional)</label>
+            <input id="cust-email-input" class="input" type="email" placeholder="arjun@pondy.in" style="margin-bottom:12px;" />
+            <div class="mini-info-box">
+              <span class="material-symbols-outlined" style="color:var(--gold);">location_on</span>
+              <div>
+                <strong>Enable Puducherry Location</strong>
+                <small>Matches you with ID-verified barbers nearest your home or office.</small>
+              </div>
+            </div>
+            <button id="cust-finish-btn" type="button" class="btn btn-gold btn-block" style="margin-top:14px;">Allow Location &amp; Enter TrimGo</button>
+          </div>
+
+          <!-- Barber ID Verification Step -->
+          <div id="step-barber-kyc" hidden>
+            <h3 style="margin:0 0 6px;">Barber ID Verification</h3>
+            <p class="step-desc">Barbers cannot appear to customers or go online until admin approval is complete.</p>
+            <label class="field-label" for="barber-name-input">Display Name</label>
+            <input id="barber-name-input" class="input" type="text" value="Senthil Kumar" style="margin-bottom:12px;" />
+            <label class="field-label" for="barber-doc-type">Government ID Document</label>
+            <select id="barber-doc-type" class="input" style="margin-bottom:12px;">
+              <option value="aadhaar">Aadhaar Card (encrypted, last 4 only)</option>
+              <option value="pan">PAN Card</option>
+              <option value="driving_license">Driving License</option>
+              <option value="voter_id">Voter ID</option>
+            </select>
+            <label class="field-label" for="barber-doc-file">Upload Document (Private Encrypted Bucket)</label>
+            <input id="barber-doc-file" class="input" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" style="margin-bottom:12px;" />
+            <label class="check-row">
+              <input id="barber-pledge-cb" type="checkbox" checked />
+              <span>I accept the TrimGo Hygiene Guidelines (2026-v1) and single-use blade policy.</span>
+            </label>
+            <div class="mini-info-box" style="margin-top:12px;">
+              <span class="material-symbols-outlined" style="color:var(--gold);">hourglass_top</span>
+              <div>
+                <strong>Status: Pending Admin Approval</strong>
+                <small>Stored in private <code>verification-docs</code> bucket (AES-256 encrypted at rest).</small>
+              </div>
+            </div>
+            <button id="barber-finish-btn" type="button" class="btn btn-gold btn-block" style="margin-top:14px;">Submit Verification &amp; Continue</button>
+          </div>
+        </div>
+
+        <!-- ADMIN EMAIL + PASSWORD + 2FA FLOW -->
+        <div id="admin-auth-section" hidden>
+          <div class="mini-info-box" style="margin-bottom:14px;">
+            <span class="material-symbols-outlined" style="color:var(--gold);">verified_user</span>
+            <div>
+              <strong>Invite-Only Admin Portal</strong>
+              <small>No public sign-up. Email, password, and 2-step TOTP verification required.</small>
+            </div>
+          </div>
+
+          <div id="admin-step-creds">
+            <label class="field-label" for="admin-email-input">Admin Email</label>
+            <input id="admin-email-input" class="input" type="email" value="admin@trimgo.local" placeholder="admin@trimgo.in" style="margin-bottom:12px;" />
+            <label class="field-label" for="admin-pass-input">Password</label>
+            <input id="admin-pass-input" class="input" type="password" value="TrimGoAdmin!2026" placeholder="Enter password" style="margin-bottom:12px;" />
+            <button id="admin-next-2fa-btn" type="button" class="btn btn-gold btn-block">Continue to 2-Step Verification</button>
+          </div>
+
+          <div id="admin-step-2fa" hidden>
+            <p class="step-desc">Enter the 6-digit authenticator code (TOTP) for <strong id="admin-email-lbl" style="color:var(--cream);">admin@trimgo.local</strong>.</p>
+            <div class="otp-grid" role="group" aria-label="6-digit 2FA code">
+              <input class="otp-box admin-totp-box" inputmode="numeric" maxlength="1" value="6" />
+              <input class="otp-box admin-totp-box" inputmode="numeric" maxlength="1" value="2" />
+              <input class="otp-box admin-totp-box" inputmode="numeric" maxlength="1" value="8" />
+              <input class="otp-box admin-totp-box" inputmode="numeric" maxlength="1" value="4" />
+              <input class="otp-box admin-totp-box" inputmode="numeric" maxlength="1" value="1" />
+              <input class="otp-box admin-totp-box" inputmode="numeric" maxlength="1" value="9" />
+            </div>
+            <div id="admin-2fa-err" class="alert-error" hidden></div>
+            <button id="admin-verify-btn" type="button" class="btn btn-gold btn-block" style="margin-top:12px;">Verify 2FA &amp; Sign In</button>
+          </div>
+        </div>
+
+        <p class="login-legal">
+          Connected live to TrimGo Phase 1 Backend (<code>/api/auth/*</code> · HMAC OTP · AES-256-GCM ID vault · scrypt + RFC 6238 TOTP 2FA).
+          By continuing, you agree to TrimGo's Terms &amp; Privacy Policy.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="/api.js"></script>
+  <script src="/scene3d.js"></script>
+  <script src="/login.js"></script>
+  <script src="/chatbot.js"></script>
+</body>
+</html>
