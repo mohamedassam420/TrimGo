@@ -94,10 +94,14 @@ async function handleApiRequest(req, res, reqUrl) {
 
     // Public / Bootstrap
     if (method === 'GET' && pathname === '/api/health') return sendJson(res, 200, svc.getHealth()), true;
+    if (method === 'GET' && pathname === '/api/config/public') return sendJson(res, 200, require('./supabase_client').getPublicConfig()), true;
     if (method === 'GET' && pathname === '/api/integrations/status') return sendJson(res, 200, require('./supabase_client').getIntegrationStatus()), true;
     if (method === 'GET' && pathname === '/api/bootstrap') return sendJson(res, 200, svc.getBootstrap(authUser)), true;
 
     // Auth
+    if (method === 'POST' && pathname === '/api/auth/register') return sendJson(res, 201, await svc.registerWithPassword(body)), true;
+    if (method === 'POST' && pathname === '/api/auth/login') return sendJson(res, 200, await svc.loginWithPassword(body)), true;
+    if (method === 'POST' && pathname === '/api/auth/supabase/exchange') return sendJson(res, 200, await svc.exchangeSupabaseSession(body)), true;
     if (method === 'POST' && pathname === '/api/auth/otp/send') return sendJson(res, 200, svc.sendOtp(body)), true;
     if (method === 'POST' && pathname === '/api/auth/otp/verify') return sendJson(res, 200, svc.verifyOtp(body)), true;
     if (method === 'POST' && pathname === '/api/auth/google') return sendJson(res, 200, svc.googleSignIn(body)), true;

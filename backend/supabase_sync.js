@@ -18,11 +18,15 @@ function getSyncStats() {
   return { ...syncStats, enabled: isSyncEnabled() };
 }
 
+// Sequential FIFO write queue so auth.users -> public.users -> barbers -> bookings
+// and booking status transitions ALWAYS reach Supabase in strict causal order.
+let writeQueue = Promise.resolve();
+
 function runBg(label, fn) {
   if (!isSyncEnabled()) return;
-  Promise.resolve()
-    .then(fn)
-    .then(() => {
+  writeQueue = writeQueue
+    .then(async () => {
+      await fn();
       syncStats.writesOk += 1;
     })
     .catch((err) => {
@@ -32,13 +36,18 @@ function runBg(label, fn) {
     });
 }
 
+function flushSync() {
+  return writeQueue;
+}
+
 // Hydrate live catalog, settings, barbers, bookings, payments, refunds & commissions from Supabase
 async function hydrateDbFromSupabase(db) {
   if (!isSyncEnabled()) return { hydrated: false, reason: 'disabled' };
   try {
-    const [settingsRows, servicesRows, pkgRows, barberRows, bookingRows, payRows, refundRows, commRows, cmpRows, audRows] =
+    const [settingsRows, userRows, servicesRows, pkgRows, barberRows, bookingRows, payRows, refundRows, commRows, cmpRows, audRows] =
       await Promise.all([
         sb.select('platform_settings', 'select=*&limit=1'),
+        sb.select('users', 'select=*&order=created_at'),
         sb.select('services', 'select=*&order=sort_order'),
         sb.select('packages', 'select=*&order=sort_order'),
         sb.select('barbers', 'select=*'),
@@ -49,6 +58,36 @@ async function hydrateDbFromSupabase(db) {
         sb.select('complaints', 'select=*&order=created_at.desc'),
         sb.select('admin_audit_logs', 'select=*&order=created_at.desc&limit=100')
       ]);
+
+    if (Array.isArray(userRows) && userRows.length) {
+      const localById = new Map(db.users.map((u) => [u.id, u]));
+      const merged = userRows.map((u) => {
+        const prev = localById.get(u.id);
+        return {
+          id: u.id,
+          role: u.role,
+          fullName: u.full_name || prev?.fullName || 'TrimGo User',
+          username: u.username || prev?.username || null,
+          phone: u.phone || null,
+          email: u.email || null,
+          avatarUrl: u.avatar_url || null,
+          // Keep passwordHash from Supabase (or local admin passwordHash)
+          passwordHash: u.password_hash || prev?.passwordHash || null,
+          totpSecret: prev?.totpSecret || null,
+          phoneVerified: Boolean(u.phone_verified),
+          isActive: Boolean(u.is_active),
+          mfaEnabled: Boolean(u.mfa_enabled),
+          deletedAt: u.deleted_at || null,
+          createdAt: u.created_at,
+          updatedAt: u.updated_at
+        };
+      });
+      // Preserve local-only users (e.g., created while offline) without clobbering
+      for (const localUser of db.users) {
+        if (!merged.some((m) => m.id === localUser.id)) merged.push(localUser);
+      }
+      db.users = merged;
+    }
 
     if (settingsRows?.[0]) {
       const s = settingsRows[0];
@@ -177,6 +216,14 @@ async function hydrateDbFromSupabase(db) {
         createdAt: b.created_at,
         updatedAt: b.updated_at
       }));
+      // service.js uses post-increment (bookingSeq++), so store max + 1
+      let maxBookingNum = Number(db.meta?.bookingSeq || 1043) - 1;
+      for (const b of bookingRows) {
+        const m = String(b.booking_code || '').match(/(\d+)$/);
+        if (m) maxBookingNum = Math.max(maxBookingNum, Number(m[1]));
+      }
+      db.meta = db.meta || {};
+      db.meta.bookingSeq = maxBookingNum + 1;
     }
 
     if (Array.isArray(payRows)) {
@@ -198,6 +245,13 @@ async function hydrateDbFromSupabase(db) {
         createdAt: p.created_at,
         updatedAt: p.updated_at
       }));
+      let maxReceiptNum = Number(db.meta?.receiptSeq || 1043) - 1;
+      for (const p of payRows) {
+        const m = String(p.receipt_number || '').match(/(\d+)$/);
+        if (m) maxReceiptNum = Math.max(maxReceiptNum, Number(m[1]));
+      }
+      db.meta = db.meta || {};
+      db.meta.receiptSeq = maxReceiptNum + 1;
     }
 
     if (Array.isArray(refundRows)) {
@@ -423,6 +477,125 @@ function syncComplaintUpsert(c) {
   );
 }
 
+function syncUserUpsert(u) {
+  runBg('user_upsert', async () => {
+    const authEmail = u.email || (u.username ? `${u.username}@users.trimgo.local` : undefined);
+    await sb.ensureAuthUser({
+      id: u.id,
+      phone: u.phone || undefined,
+      email: authEmail,
+      fullName: u.fullName
+    });
+    await sb.upsert('users', {
+      id: u.id,
+      role: u.role || 'customer',
+      full_name: u.fullName || null,
+      username: u.username || null,
+      ...(u.passwordHash && u.role !== 'admin' ? { password_hash: u.passwordHash } : {}),
+      phone: u.phone || null,
+      email: u.email || null,
+      phone_verified: Boolean(u.phoneVerified),
+      is_active: u.isActive !== false,
+      mfa_enabled: Boolean(u.mfaEnabled),
+      last_login_at: u.lastLoginAt || new Date().toISOString(),
+      deleted_at: u.deletedAt || null
+    });
+  });
+}
+
+// Synchronous/awaited user write used by register so the row is guaranteed in Supabase immediately
+async function saveUserNow(u) {
+  if (!isSyncEnabled()) return { saved: false, reason: 'sync_disabled' };
+  const authEmail = u.email || (u.username ? `${u.username}@users.trimgo.local` : undefined);
+  await sb.ensureAuthUser({
+    id: u.id,
+    phone: u.phone || undefined,
+    email: authEmail,
+    fullName: u.fullName
+  });
+  await sb.upsert('users', {
+    id: u.id,
+    role: u.role || 'customer',
+    full_name: u.fullName || null,
+    username: u.username || null,
+    ...(u.passwordHash && u.role !== 'admin' ? { password_hash: u.passwordHash } : {}),
+    phone: u.phone || null,
+    email: u.email || null,
+    phone_verified: Boolean(u.phoneVerified),
+    is_active: u.isActive !== false,
+    mfa_enabled: Boolean(u.mfaEnabled),
+    last_login_at: u.lastLoginAt || new Date().toISOString(),
+    deleted_at: u.deletedAt || null
+  });
+  syncStats.writesOk += 1;
+  return { saved: true };
+}
+
+function syncOtpUpsert(r) {
+  const rowId = isUuid(r.dbId) ? r.dbId : (isUuid(r.id) ? r.id : null);
+  if (!rowId) return;
+  runBg('otp_upsert', () =>
+    sb.upsert('otp_rate_limits', {
+      id: rowId,
+      phone: r.phone,
+      purpose: r.purpose || 'login',
+      otp_hash: r.otpHash || null,
+      attempts: r.attempts || 0,
+      max_attempts: r.maxAttempts || 5,
+      expires_at: r.expiresAt,
+      last_sent_at: r.lastSentAt,
+      locked_until: r.lockedUntil || null,
+      consumed_at: r.consumedAt || null
+    })
+  );
+}
+
+function syncBarberUpsert(b) {
+  runBg('barber_upsert', () =>
+    sb.upsert('barbers', {
+      id: b.id,
+      user_id: b.userId,
+      display_name: b.displayName,
+      bio: b.bio || null,
+      specialty: b.specialty || 'Haircut & Grooming',
+      experience_years: b.experienceYears || 0,
+      service_area: b.serviceArea || 'White Town',
+      city: b.city || 'Puducherry',
+      base_lat: b.baseLat ?? null,
+      base_lng: b.baseLng ?? null,
+      service_radius_km: b.serviceRadiusKm || 8,
+      profile_photo_url: b.profilePhotoUrl || null,
+      languages: b.languages || ['English', 'Tamil'],
+      verification_status: b.verificationStatus || 'pending',
+      rejection_reason: b.rejectionReason || null,
+      hygiene_pledge_version: b.hygienePledgeVersion || null,
+      hygiene_pledge_accepted_at: b.hygienePledgeAcceptedAt || null,
+      approved_by: isUuid(b.approvedBy) ? b.approvedBy : null,
+      approved_at: b.approvedAt || null,
+      is_online: Boolean(b.isOnline),
+      is_active: b.isActive !== false
+    })
+  );
+}
+
+function syncVerificationDocUpsert(doc) {
+  runBg('verification_doc_upsert', () =>
+    sb.upsert('verification_documents', {
+      id: doc.id,
+      barber_id: doc.barberId,
+      doc_type: doc.docType,
+      storage_bucket: doc.storageBucket || 'verification-docs',
+      storage_path: doc.storagePath,
+      file_sha256: doc.fileSha256 || null,
+      mime_type: doc.mimeType || 'image/jpeg',
+      doc_number_last4: doc.docNumberLast4 || null,
+      is_encrypted: true,
+      encryption_key_ref: doc.encryptionKeyRef || null,
+      status: doc.status || 'pending'
+    }, 'barber_id,doc_type')
+  );
+}
+
 function syncAuditInsert(a) {
   runBg('audit_insert', () =>
     sb.insert('admin_audit_logs', {
@@ -439,7 +612,13 @@ function syncAuditInsert(a) {
 module.exports = {
   isSyncEnabled,
   getSyncStats,
+  flushSync,
   hydrateDbFromSupabase,
+  syncUserUpsert,
+  saveUserNow,
+  syncOtpUpsert,
+  syncBarberUpsert,
+  syncVerificationDocUpsert,
   syncBookingUpsert,
   syncPaymentUpsert,
   syncBarberUpdate,

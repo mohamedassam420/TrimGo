@@ -3,6 +3,8 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
     { "source": "/", "destination": "/web/login.html" },
+    { "source": "/hub", "destination": "/web/login.html" },
+    { "source": "/hub/", "destination": "/web/login.html" },
     { "source": "/login", "destination": "/web/login.html" },
     { "source": "/login/", "destination": "/web/login.html" },
     { "source": "/home", "destination": "/web/index.html" },

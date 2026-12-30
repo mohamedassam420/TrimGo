@@ -72,8 +72,8 @@
               <button type="button" class="cam-btn" data-cam-preset="chair">Studio Chair</button>
             </div>
             <div class="login-trust-row">
-              <span><span class="material-symbols-outlined">lock</span>5-min OTP</span>
-              <span><span class="material-symbols-outlined">shield</span>Verified IDs</span>
+              <span><span class="material-symbols-outlined">lock</span>Instant Login</span>
+              <span><span class="material-symbols-outlined">database</span>Supabase DB</span>
             </div>
           </div>
         </div>
@@ -116,77 +116,60 @@
           </div>
         </div>
 
-        <!-- CUSTOMER & BARBER PHONE OTP FLOW -->
-        <div id="phone-auth-section">
-          <div id="step-phone">
-            <label class="field-label" for="login-phone-input">Indian Mobile Number</label>
-            <div class="phone-row">
-              <div class="input prefix-box">+91</div>
-              <input id="login-phone-input" class="input" type="tel" inputmode="numeric" maxlength="10" value="9842311045" placeholder="98423 11045" />
-            </div>
-            <p id="phone-err" class="field-error" hidden>Please enter a valid 10-digit Indian mobile number (starts with 6–9).</p>
+        <!-- CUSTOMER & BARBER SIGN IN / SIGN UP (Username + Password -> Supabase DB, NO email verification!) -->
+        <div id="user-auth-section">
+          <div id="auth-mode-switch" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--obsidian);border:1px solid var(--outline);padding:4px;border-radius:12px;margin-bottom:16px;">
+            <button type="button" id="mode-signin-btn" class="cam-btn active" style="padding:9px 12px;font-size:13px;">Sign In</button>
+            <button type="button" id="mode-signup-btn" class="cam-btn" style="padding:9px 12px;font-size:13px;">Sign Up</button>
+          </div>
 
-            <button id="page-send-otp-btn" type="button" class="btn btn-gold btn-block" style="margin-top:14px;">
-              <span>Send 6-Digit OTP</span>
+          <!-- SIGN IN FORM -->
+          <form id="signin-form" novalidate>
+            <label class="field-label" for="signin-username">Username</label>
+            <input id="signin-username" class="input" type="text" autocomplete="username" placeholder="e.g. arjun_py" style="margin-bottom:12px;" required />
+
+            <label class="field-label" for="signin-password">Password</label>
+            <input id="signin-password" class="input" type="password" autocomplete="current-password" placeholder="Enter your password" style="margin-bottom:10px;" required />
+
+            <p id="signin-err" class="alert-error" hidden></p>
+
+            <button id="signin-submit-btn" type="submit" class="btn btn-gold btn-block" style="margin-top:8px;">
+              <span>Sign In</span>
               <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
             </button>
+          </form>
 
-            <div id="google-divider" class="or-divider"><span>or</span></div>
-            <button id="page-google-btn" type="button" class="btn btn-ghost btn-block">
-              <span class="material-symbols-outlined" style="font-size:18px;">account_circle</span>
-              <span>Continue with Google</span>
+          <!-- SIGN UP FORM -->
+          <form id="signup-form" novalidate hidden>
+            <label class="field-label" for="signup-name">Full Name</label>
+            <input id="signup-name" class="input" type="text" autocomplete="name" placeholder="e.g. Arjun Narayanan" style="margin-bottom:12px;" required />
+
+            <label class="field-label" for="signup-username">Username</label>
+            <input id="signup-username" class="input" type="text" autocomplete="username" placeholder="e.g. arjun_py (3–32 chars)" style="margin-bottom:12px;" required />
+
+            <label class="field-label" for="signup-phone">Mobile Number (Optional, +91)</label>
+            <div class="phone-row" style="margin-bottom:12px;">
+              <div class="input prefix-box">+91</div>
+              <input id="signup-phone" class="input" type="tel" inputmode="numeric" maxlength="10" placeholder="9842311045 (optional)" />
+            </div>
+
+            <label class="field-label" for="signup-password">Password</label>
+            <input id="signup-password" class="input" type="password" autocomplete="new-password" placeholder="Minimum 6 characters" style="margin-bottom:10px;" required />
+
+            <p id="signup-err" class="alert-error" hidden></p>
+
+            <button id="signup-submit-btn" type="submit" class="btn btn-gold btn-block" style="margin-top:8px;">
+              <span>Create Account</span>
+              <span class="material-symbols-outlined" style="font-size:18px;">person_add</span>
             </button>
-          </div>
+          </form>
 
-          <div id="step-otp" hidden>
-            <p class="step-desc">
-              Enter the 6-digit code sent to <strong id="page-otp-phone" style="color:var(--cream);">+91 9842311045</strong>.
-              <button id="change-phone-btn" type="button" class="link-btn">Change</button>
-            </p>
-            <div class="otp-grid" role="group" aria-label="6-digit OTP">
-              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="4" />
-              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="8" />
-              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="2" />
-              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="9" />
-              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="1" />
-              <input class="otp-box page-otp-box" inputmode="numeric" maxlength="1" value="6" />
-            </div>
-
-            <div class="otp-meta-row">
-              <span id="page-otp-expiry">Expires in 05:00</span>
-              <span id="page-otp-attempts">Attempts: 0/5</span>
-              <button id="page-resend-btn" type="button" class="chip" style="padding:4px 10px;font-size:11px;" disabled>Resend in 30s</button>
-            </div>
-
-            <div id="page-otp-err" class="alert-error" hidden></div>
-
-            <button id="page-verify-otp-btn" type="button" class="btn btn-gold btn-block" style="margin-top:14px;">Verify &amp; Continue</button>
-          </div>
-
-          <!-- Customer Profile Step -->
-          <div id="step-customer-profile" hidden>
-            <h3 style="margin:0 0 6px;">Complete Your Profile</h3>
-            <p class="step-desc">Tell us who we're grooming and confirm your Puducherry area.</p>
-            <label class="field-label" for="cust-name-input">Full Name</label>
-            <input id="cust-name-input" class="input" type="text" value="Arjun Narayanan" style="margin-bottom:12px;" />
-            <label class="field-label" for="cust-email-input">Email (Optional)</label>
-            <input id="cust-email-input" class="input" type="email" placeholder="arjun@pondy.in" style="margin-bottom:12px;" />
-            <div class="mini-info-box">
-              <span class="material-symbols-outlined" style="color:var(--gold);">location_on</span>
-              <div>
-                <strong>Enable Puducherry Location</strong>
-                <small>Matches you with ID-verified barbers nearest your home or office.</small>
-              </div>
-            </div>
-            <button id="cust-finish-btn" type="button" class="btn btn-gold btn-block" style="margin-top:14px;">Allow Location &amp; Enter TrimGo</button>
-          </div>
-
-          <!-- Barber ID Verification Step -->
+          <!-- Barber ID Verification Step (shown after Barber Sign Up) -->
           <div id="step-barber-kyc" hidden>
             <h3 style="margin:0 0 6px;">Barber ID Verification</h3>
             <p class="step-desc">Barbers cannot appear to customers or go online until admin approval is complete.</p>
             <label class="field-label" for="barber-name-input">Display Name</label>
-            <input id="barber-name-input" class="input" type="text" value="Senthil Kumar" style="margin-bottom:12px;" />
+            <input id="barber-name-input" class="input" type="text" style="margin-bottom:12px;" />
             <label class="field-label" for="barber-doc-type">Government ID Document</label>
             <select id="barber-doc-type" class="input" style="margin-bottom:12px;">
               <option value="aadhaar">Aadhaar Card (encrypted, last 4 only)</option>
@@ -200,14 +183,7 @@
               <input id="barber-pledge-cb" type="checkbox" checked />
               <span>I accept the TrimGo Hygiene Guidelines (2026-v1) and single-use blade policy.</span>
             </label>
-            <div class="mini-info-box" style="margin-top:12px;">
-              <span class="material-symbols-outlined" style="color:var(--gold);">hourglass_top</span>
-              <div>
-                <strong>Status: Pending Admin Approval</strong>
-                <small>Stored in private <code>verification-docs</code> bucket (AES-256 encrypted at rest).</small>
-              </div>
-            </div>
-            <button id="barber-finish-btn" type="button" class="btn btn-gold btn-block" style="margin-top:14px;">Submit Verification &amp; Continue</button>
+            <button id="barber-finish-btn" type="button" class="btn btn-gold btn-block" style="margin-top:14px;">Submit Verification &amp; Open Portal</button>
           </div>
         </div>
 
@@ -245,8 +221,7 @@
         </div>
 
         <p class="login-legal">
-          Connected live to TrimGo Phase 1 Backend (<code>/api/auth/*</code> · HMAC OTP · AES-256-GCM ID vault · scrypt + RFC 6238 TOTP 2FA).
-          By continuing, you agree to TrimGo's Terms &amp; Privacy Policy.
+          No email verification required · Instant <strong>Sign Up / Sign In</strong> saved securely in <strong>Supabase PostgreSQL</strong> (scrypt password hashing · Admin TOTP 2FA).
         </p>
       </div>
     </section>

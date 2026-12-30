@@ -80,6 +80,12 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (pathname === '/hub' || pathname === '/hub/' || pathname === '/hub.html') {
+    res.writeHead(302, { Location: '/' });
+    res.end();
+    return;
+  }
+
   let filePath = null;
   if (pathname === '/' || pathname === '/index.html' || pathname === '/login' || pathname === '/login/' || pathname === '/login.html') {
     filePath = path.join(WEB_ROOT, 'login.html');

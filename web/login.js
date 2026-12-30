@@ -2,12 +2,8 @@
   const STORAGE_KEY = 'trimgo_web_state_v1';
   const API = window.TrimGoAPI;
   let currentRole = 'customer';
-  let otpTimer = null;
-  let expirySec = 300;
-  let resendSec = 30;
-  let attempts = 0;
+  let currentMode = 'signin'; // 'signin' | 'signup'
   let adminChallengeToken = '';
-  const maxAttempts = 5;
 
   function loadState() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
@@ -25,7 +21,6 @@
     delete s.user;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
   }
-
   function fillCodeInputs(selector, code) {
     const boxes = [...document.querySelectorAll(selector)];
     String(code || '').split('').forEach((ch, idx) => {
@@ -42,7 +37,7 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
   }
 
-  // Verify live session against backend
+  // Active session banner
   async function renderSessionBanner() {
     const box = document.getElementById('active-session-box');
     if (API.getToken()) {
@@ -51,7 +46,7 @@
         if (me.user) {
           saveSession(me.user);
           document.getElementById('session-user-name').textContent = `Signed in as ${me.user.name}`;
-          document.getElementById('session-user-meta').textContent = `${(me.user.role || 'customer').toUpperCase()} · ${me.user.phone || me.user.email || ''} · Server Verified`;
+          document.getElementById('session-user-meta').textContent = `${(me.user.role || 'customer').toUpperCase()} · ${me.user.username || me.user.phone || me.user.email || ''} · Saved in Supabase`;
           box.hidden = false;
           return;
         }
@@ -61,6 +56,7 @@
     }
     box.hidden = true;
   }
+
   document.getElementById('session-logout-btn').onclick = async () => {
     try { await API.logout(); } catch {}
     clearSession();
@@ -68,157 +64,112 @@
     showToast('Logged out successfully.');
   };
 
-  // Role switching
+  // Sign In / Sign Up mode toggle
+  function switchMode(mode) {
+    currentMode = mode;
+    document.getElementById('mode-signin-btn').classList.toggle('active', mode === 'signin');
+    document.getElementById('mode-signup-btn').classList.toggle('active', mode === 'signup');
+    document.getElementById('signin-form').hidden = mode !== 'signin';
+    document.getElementById('signup-form').hidden = mode !== 'signup';
+    document.getElementById('step-barber-kyc').hidden = true;
+    document.getElementById('signin-err').hidden = true;
+    document.getElementById('signup-err').hidden = true;
+  }
+  document.getElementById('mode-signin-btn').onclick = () => switchMode('signin');
+  document.getElementById('mode-signup-btn').onclick = () => switchMode('signup');
+
+  // Role switching (Customer / Barber / Admin)
   function switchRole(role) {
     currentRole = role;
-    clearInterval(otpTimer);
     document.querySelectorAll('.role-tab').forEach((t) => {
       t.classList.toggle('active', t.dataset.role === role);
     });
     const isAdmin = role === 'admin';
-    document.getElementById('phone-auth-section').hidden = isAdmin;
+    document.getElementById('user-auth-section').hidden = isAdmin;
     document.getElementById('admin-auth-section').hidden = !isAdmin;
-    document.getElementById('google-divider').hidden = role !== 'customer';
-    document.getElementById('page-google-btn').hidden = role !== 'customer';
-
-    // Reset visible substeps
-    document.getElementById('step-phone').hidden = false;
-    document.getElementById('step-otp').hidden = true;
-    document.getElementById('step-customer-profile').hidden = true;
-    document.getElementById('step-barber-kyc').hidden = true;
+    document.getElementById('auth-mode-switch').hidden = isAdmin;
+    if (!isAdmin) switchMode(currentMode);
     document.getElementById('admin-step-creds').hidden = false;
     document.getElementById('admin-step-2fa').hidden = true;
   }
-
   document.querySelectorAll('.role-tab').forEach((btn) => {
     btn.onclick = () => switchRole(btn.dataset.role);
   });
 
-  // Phone OTP Flow
-  function startOtpTimers() {
-    expirySec = 300;
-    resendSec = 30;
-    clearInterval(otpTimer);
-    const tick = () => {
-      const m = String(Math.floor(expirySec / 60)).padStart(2, '0');
-      const s = String(expirySec % 60).padStart(2, '0');
-      document.getElementById('page-otp-expiry').textContent = `Expires in ${m}:${s}`;
-      const rb = document.getElementById('page-resend-btn');
-      if (resendSec > 0) {
-        rb.disabled = true;
-        rb.textContent = `Resend in ${resendSec}s`;
-      } else {
-        rb.disabled = false;
-        rb.textContent = 'Resend OTP';
-      }
-      if (expirySec > 0) expirySec--;
-      if (resendSec > 0) resendSec--;
-    };
-    tick();
-    otpTimer = setInterval(tick, 1000);
-  }
+  // SIGN IN (Username + Password -> Supabase DB)
+  document.getElementById('signin-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('signin-username').value.trim().toLowerCase();
+    const password = document.getElementById('signin-password').value;
+    const errEl = document.getElementById('signin-err');
+    const btn = document.getElementById('signin-submit-btn');
 
-  async function sendOtpRequest() {
-    const phone = document.getElementById('login-phone-input').value.trim();
-    const err = document.getElementById('phone-err');
-    if (!/^[6-9]\d{9}$/.test(phone)) {
-      err.hidden = false;
-      return;
-    }
-    err.hidden = true;
-    const btn = document.getElementById('page-send-otp-btn');
+    errEl.hidden = true;
     btn.disabled = true;
+    btn.querySelector('span').textContent = 'Signing in...';
     try {
-      const res = await API.sendOtp(phone, 'login');
-      attempts = 0;
-      document.getElementById('page-otp-phone').textContent = res.phone;
-      document.getElementById('page-otp-attempts').textContent = `Attempts: 0/${res.maxAttempts || maxAttempts}`;
-      document.getElementById('page-otp-err').hidden = true;
-      document.getElementById('step-phone').hidden = true;
-      document.getElementById('step-otp').hidden = false;
-      if (res.devOtp) {
-        fillCodeInputs('.page-otp-box', res.devOtp);
-        showToast(`OTP sent via backend! Dev OTP: ${res.devOtp}`);
-      } else {
-        showToast('OTP sent (expires in 5:00).');
-      }
-      startOtpTimers();
-    } catch (e) {
-      err.textContent = e.message;
-      err.hidden = false;
-      showToast(e.message);
+      const res = await API.login({ username, password });
+      saveSession(res.user, res.token);
+      showToast(`Welcome back, ${res.user.name}! Opening TrimGo...`);
+      const target = res.user.role === 'barber' ? '/barber' : '/home';
+      setTimeout(() => { window.location.href = target; }, 500);
+    } catch (err) {
+      errEl.textContent = err.message || 'Invalid username or password.';
+      errEl.hidden = false;
     } finally {
       btn.disabled = false;
+      btn.querySelector('span').textContent = 'Sign In';
     }
-  }
+  });
 
-  document.getElementById('page-send-otp-btn').onclick = sendOtpRequest;
+  // SIGN UP (Creates real user directly in Supabase auth.users + public.users!)
+  document.getElementById('signup-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fullName = document.getElementById('signup-name').value.trim();
+    const username = document.getElementById('signup-username').value.trim().toLowerCase();
+    const phone = document.getElementById('signup-phone').value.trim();
+    const password = document.getElementById('signup-password').value;
+    const errEl = document.getElementById('signup-err');
+    const btn = document.getElementById('signup-submit-btn');
 
-  document.getElementById('change-phone-btn').onclick = () => {
-    clearInterval(otpTimer);
-    document.getElementById('step-otp').hidden = true;
-    document.getElementById('step-phone').hidden = false;
-  };
-
-  document.getElementById('page-resend-btn').onclick = sendOtpRequest;
-
-  document.getElementById('page-verify-otp-btn').onclick = async () => {
-    const errEl = document.getElementById('page-otp-err');
-    const phone = document.getElementById('login-phone-input').value.trim();
-    const code = [...document.querySelectorAll('.page-otp-box')].map((b) => b.value.trim()).join('');
+    errEl.hidden = true;
+    btn.disabled = true;
+    btn.querySelector('span').textContent = 'Creating account...';
     try {
-      const res = await API.verifyOtp({ phone, otp: code, role: currentRole, purpose: 'login' });
-      clearInterval(otpTimer);
-      errEl.hidden = true;
+      const res = await API.register({
+        fullName,
+        username,
+        phone: phone || undefined,
+        password,
+        role: currentRole
+      });
       saveSession(res.user, res.token);
-      document.getElementById('step-otp').hidden = true;
       if (res.user.role === 'barber') {
+        document.getElementById('auth-mode-switch').hidden = true;
+        document.getElementById('signup-form').hidden = true;
+        document.getElementById('barber-name-input').value = res.user.name;
         document.getElementById('step-barber-kyc').hidden = false;
-        showToast('Barber phone verified! Submit ID verification below.');
+        showToast('Barber account saved in Supabase! Complete ID verification below.');
       } else {
-        document.getElementById('cust-name-input').value = res.user.name || 'Arjun Narayanan';
-        document.getElementById('cust-email-input').value = res.user.email || '';
-        document.getElementById('step-customer-profile').hidden = false;
-        showToast('OTP verified on server!');
+        showToast(`Account created & saved in Supabase! Opening Home...`);
+        setTimeout(() => { window.location.href = '/home'; }, 600);
       }
-    } catch (e) {
-      attempts++;
-      document.getElementById('page-otp-attempts').textContent = `Attempts: ${Math.min(attempts, maxAttempts)}/${maxAttempts}`;
-      errEl.textContent = e.message;
+    } catch (err) {
+      errEl.textContent = err.message || 'Could not create account.';
       errEl.hidden = false;
+    } finally {
+      btn.disabled = false;
+      btn.querySelector('span').textContent = 'Create Account';
     }
-  };
+  });
 
-  document.getElementById('page-google-btn').onclick = async () => {
-    try {
-      const res = await API.googleSignIn({ name: 'Arjun Narayanan', email: 'arjun@pondy.local' });
-      saveSession(res.user, res.token);
-      showToast('Signed in with Google via backend! Redirecting...');
-      setTimeout(() => { window.location.href = '/home'; }, 600);
-    } catch (e) {
-      showToast(e.message);
-    }
-  };
-
-  document.getElementById('cust-finish-btn').onclick = async () => {
-    const name = document.getElementById('cust-name-input').value.trim() || 'Arjun Narayanan';
-    const email = document.getElementById('cust-email-input').value.trim();
-    try {
-      const res = await API.updateProfile({ name, email });
-      saveSession(res.user);
-      showToast(`Welcome, ${res.user.name}! Redirecting to TrimGo...`);
-      setTimeout(() => { window.location.href = '/home'; }, 600);
-    } catch (e) {
-      showToast(e.message);
-    }
-  };
-
+  // Barber ID Verification after Barber Sign Up
   document.getElementById('barber-finish-btn').onclick = async () => {
     if (!document.getElementById('barber-pledge-cb').checked) {
       showToast('Please accept the Hygiene Guidelines pledge first.');
       return;
     }
-    const displayName = document.getElementById('barber-name-input').value.trim() || 'Senthil Kumar';
+    const displayName = document.getElementById('barber-name-input').value.trim() || 'New Barber';
     const docType = document.getElementById('barber-doc-type').value;
     const fileInput = document.getElementById('barber-doc-file');
     let contentBase64 = btoa(`TRIMGO-DEMO-ID-${docType}-${Date.now()}`);
@@ -244,14 +195,14 @@
         docNumberLast4: '4821',
         acceptHygienePledge: true
       });
-      showToast('ID encrypted (AES-256-GCM) & submitted! Pending admin approval.');
-      setTimeout(() => { window.location.href = '/home'; }, 900);
+      showToast('ID encrypted & saved! Opening Barber Portal...');
+      setTimeout(() => { window.location.href = '/barber'; }, 700);
     } catch (e) {
       showToast(e.message);
     }
   };
 
-  // Admin Email + Password + real RFC 6238 TOTP 2FA
+  // Admin Email + Password + TOTP 2FA
   document.getElementById('admin-next-2fa-btn').onclick = async () => {
     const email = document.getElementById('admin-email-input').value.trim();
     const pass = document.getElementById('admin-pass-input').value;
@@ -277,18 +228,14 @@
       const res = await API.adminVerify2fa(code, adminChallengeToken);
       err.hidden = true;
       saveSession({ ...res.user, mfaVerified: true }, res.token);
-      showToast('Admin 2FA verified on server! Redirecting...');
-      setTimeout(() => { window.location.href = '/home'; }, 600);
+      showToast('Admin 2FA verified! Opening Admin Console...');
+      setTimeout(() => { window.location.href = '/admin'; }, 600);
     } catch (e) {
       err.textContent = e.message;
       err.hidden = false;
     }
   };
 
-  // Auto-advance OTP inputs
-  document.querySelectorAll('.page-otp-box').forEach((box, idx, arr) => {
-    box.addEventListener('input', () => { if (box.value && arr[idx + 1]) arr[idx + 1].focus(); });
-  });
   document.querySelectorAll('.admin-totp-box').forEach((box, idx, arr) => {
     box.addEventListener('input', () => { if (box.value && arr[idx + 1]) arr[idx + 1].focus(); });
   });

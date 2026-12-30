@@ -39,7 +39,12 @@
     getToken,
     setToken,
     health: () => request('GET', '/api/health'),
+    publicConfig: () => request('GET', '/api/config/public'),
     bootstrap: () => request('GET', '/api/bootstrap'),
+    register: (payload) => request('POST', '/api/auth/register', payload),
+    login: (payload) => request('POST', '/api/auth/login', payload),
+    exchangeSupabaseSession: (accessToken, role, fullName) =>
+      request('POST', '/api/auth/supabase/exchange', { accessToken, role, fullName }),
     sendOtp: (phone, purpose = 'login') => request('POST', '/api/auth/otp/send', { phone, purpose }),
     verifyOtp: (payload) => request('POST', '/api/auth/otp/verify', payload),
     googleSignIn: (payload) => request('POST', '/api/auth/google', payload),

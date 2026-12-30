@@ -2,9 +2,11 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { loadDb, saveDb, VAULT_DIR } = require('./store');
-const { getIntegrationStatus } = require('./supabase_client');
+const sb = require('./supabase_client');
+const { getIntegrationStatus } = sb;
 const sbSync = require('./supabase_sync');
 const {
+  hashPassword,
   verifyPassword,
   hashOtp,
   generateOtpCode,
@@ -112,6 +114,7 @@ function publicUserView(u) {
     id: u.id,
     role: u.role,
     name: u.fullName,
+    username: u.username || null,
     phone: u.phone,
     email: u.email,
     phoneVerified: u.phoneVerified,
@@ -376,6 +379,175 @@ function getBootstrap(authUser) {
   };
 }
 
+function normalizeUsername(raw) {
+  const u = String(raw || '').trim().toLowerCase();
+  if (!/^[a-z0-9._-]{3,32}$/.test(u)) {
+    throw httpError(400, 'Username must be 3–32 characters (letters, numbers, dot, dash, underscore).', 'INVALID_USERNAME');
+  }
+  return u;
+}
+
+async function registerWithPassword(body) {
+  const db = loadDb();
+  const username = normalizeUsername(body.username);
+  const password = String(body.password || '');
+  const fullName = String(body.fullName || '').trim();
+  const roleRequested = body.role === 'barber' ? 'barber' : 'customer';
+
+  if (password.length < 6) {
+    throw httpError(400, 'Password must be at least 6 characters long.', 'WEAK_PASSWORD');
+  }
+  if (fullName.length < 2) {
+    throw httpError(400, 'Please enter your full name (at least 2 characters).', 'INVALID_NAME');
+  }
+
+  let phone = null;
+  if (body.phone !== undefined && String(body.phone).trim() !== '') {
+    phone = normalizeIndianPhone(body.phone);
+    if (db.users.some((u) => u.phone === phone && u.isActive)) {
+      throw httpError(409, 'An account with this mobile number already exists.', 'PHONE_TAKEN');
+    }
+  }
+
+  // Check both local cache AND live Supabase to guarantee unique usernames
+  if (db.users.some((u) => u.username === username)) {
+    throw httpError(409, 'That username is already taken. Please choose another.', 'USERNAME_TAKEN');
+  }
+  if (sb.isConfigured()) {
+    try {
+      const existing = await sb.select('users', `username=eq.${encodeURIComponent(username)}&select=id&limit=1`);
+      if (Array.isArray(existing) && existing.length > 0) {
+        throw httpError(409, 'That username is already taken. Please choose another.', 'USERNAME_TAKEN');
+      }
+    } catch (e) {
+      if (e.status === 409) throw e;
+    }
+  }
+
+  const now = new Date().toISOString();
+  const user = {
+    id: crypto.randomUUID(),
+    role: roleRequested,
+    fullName: fullName.slice(0, 120),
+    username,
+    passwordHash: hashPassword(password),
+    phone,
+    email: null,
+    phoneVerified: false,
+    isActive: true,
+    mfaEnabled: false,
+    lastLoginAt: now,
+    createdAt: now,
+    updatedAt: now
+  };
+
+  let barberProfile = null;
+  if (roleRequested === 'barber') {
+    barberProfile = {
+      id: crypto.randomUUID(),
+      userId: user.id,
+      displayName: user.fullName,
+      bio: '',
+      specialty: 'Haircut & Grooming',
+      experienceYears: 0,
+      serviceArea: 'White Town',
+      city: 'Puducherry',
+      distanceKm: 1.5,
+      baseLat: 11.9338,
+      baseLng: 79.8350,
+      serviceRadiusKm: 8,
+      profilePhotoUrl: null,
+      initials: user.fullName.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
+      languages: ['English', 'Tamil'],
+      verificationStatus: 'pending',
+      rejectionReason: null,
+      hygienePledgeVersion: null,
+      hygienePledgeAcceptedAt: null,
+      approvedBy: null,
+      approvedAt: null,
+      isOnline: false,
+      isActive: true,
+      commissionOverridePct: null,
+      ratingAvg: 0,
+      reviewCount: 0,
+      completedJobsCount: 0
+    };
+  }
+
+  // Persist directly to Supabase first (awaited so signup is guaranteed in DB!)
+  if (sb.isConfigured()) {
+    await sbSync.saveUserNow(user);
+  }
+
+  db.users.push(user);
+  if (barberProfile) {
+    db.barbers.push(barberProfile);
+    sbSync.syncBarberUpsert(barberProfile);
+  }
+  saveDb(db);
+
+  const token = issueUserToken(user, { mfaVerified: false });
+  return {
+    token,
+    isNewUser: true,
+    storedInSupabase: sb.isConfigured(),
+    user: publicUserView(user),
+    barberProfile
+  };
+}
+
+async function loginWithPassword(body) {
+  const db = loadDb();
+  const username = normalizeUsername(body.username);
+  const password = String(body.password || '');
+  if (!password) throw httpError(400, 'Please enter your password.', 'PASSWORD_REQUIRED');
+
+  let user = db.users.find((u) => u.username === username && u.isActive);
+
+  // Pull directly from Supabase if not present in local cache (e.g. after server restart)
+  if (!user && sb.isConfigured()) {
+    const rows = await sb.select('users', `username=eq.${encodeURIComponent(username)}&is_active=eq.true&limit=1`);
+    if (Array.isArray(rows) && rows[0]) {
+      const r = rows[0];
+      user = {
+        id: r.id,
+        role: r.role,
+        fullName: r.full_name || username,
+        username: r.username,
+        passwordHash: r.password_hash || null,
+        phone: r.phone || null,
+        email: r.email || null,
+        phoneVerified: Boolean(r.phone_verified),
+        isActive: Boolean(r.is_active),
+        mfaEnabled: Boolean(r.mfa_enabled),
+        createdAt: r.created_at,
+        updatedAt: r.updated_at
+      };
+      db.users.push(user);
+    }
+  }
+
+  if (!user || !user.passwordHash || !verifyPassword(password, user.passwordHash)) {
+    throw httpError(401, 'Invalid username or password.', 'INVALID_CREDENTIALS');
+  }
+  if (user.role === 'admin') {
+    throw httpError(403, 'Admin accounts must sign in on the Admin tab with 2FA.', 'ADMIN_TAB_REQUIRED');
+  }
+
+  user.lastLoginAt = new Date().toISOString();
+  user.updatedAt = user.lastLoginAt;
+  saveDb(db);
+  sbSync.syncUserUpsert(user);
+
+  const barberProfile = user.role === 'barber' ? getBarberByUserId(db, user.id) : null;
+  const token = issueUserToken(user, { mfaVerified: false });
+  return {
+    token,
+    user: publicUserView(user),
+    barberProfile
+  };
+}
+
 function sendOtp(body) {
   const db = loadDb();
   const phone = normalizeIndianPhone(body.phone);
@@ -398,8 +570,10 @@ function sendOtp(body) {
   }
 
   const code = generateOtpCode(6);
+  const otpUuid = crypto.randomUUID();
   const record = {
-    id: `otp-${crypto.randomUUID()}`,
+    id: `otp-${otpUuid}`,
+    dbId: otpUuid,
     phone,
     purpose,
     otpHash: hashOtp(phone, purpose, code),
@@ -413,6 +587,7 @@ function sendOtp(body) {
   };
   db.otpRateLimits.unshift(record);
   saveDb(db);
+  sbSync.syncOtpUpsert(record);
 
   return {
     sent: true,
@@ -454,6 +629,7 @@ function verifyOtp(body) {
       record.lockedUntil = new Date(nowMs + 5 * 60 * 1000).toISOString();
     }
     saveDb(db);
+    sbSync.syncOtpUpsert(record);
     throw httpError(
       400,
       `Incorrect OTP (${record.attempts}/${record.maxAttempts} attempts used).`,
@@ -462,6 +638,7 @@ function verifyOtp(body) {
   }
 
   record.consumedAt = new Date(nowMs).toISOString();
+  sbSync.syncOtpUpsert(record);
 
   let user = db.users.find((u) => u.phone === phone && u.isActive);
   let isNewUser = false;
@@ -527,10 +704,111 @@ function verifyOtp(body) {
   }
 
   saveDb(db);
+  sbSync.syncUserUpsert(user);
+  if (barberProfile) sbSync.syncBarberUpsert(barberProfile);
   const token = issueUserToken(user, { mfaVerified: false });
   return {
     token,
     isNewUser,
+    user: publicUserView(user),
+    barberProfile
+  };
+}
+
+async function exchangeSupabaseSession(body) {
+  const accessToken = String(body.accessToken || '').trim();
+  const roleRequested = body.role === 'barber' ? 'barber' : 'customer';
+  if (!accessToken) throw httpError(400, 'Supabase accessToken is required.', 'TOKEN_REQUIRED');
+
+  const supaUser = await sb.getAuthUserFromToken(accessToken);
+  if (!supaUser || !supaUser.id) throw httpError(401, 'Unable to verify Supabase user.', 'UNAUTHORIZED');
+
+  const db = loadDb();
+  const now = new Date().toISOString();
+  const email = supaUser.email ? String(supaUser.email).toLowerCase().trim() : null;
+  const phone = supaUser.phone ? (supaUser.phone.startsWith('+') ? supaUser.phone : `+${supaUser.phone}`) : null;
+  const metaName = supaUser.user_metadata?.full_name || supaUser.user_metadata?.name || body.fullName || null;
+
+  let user = db.users.find((u) => u.id === supaUser.id)
+    || (email ? db.users.find((u) => u.email === email && u.isActive) : null)
+    || (phone ? db.users.find((u) => u.phone === phone && u.isActive) : null);
+
+  let isNewUser = false;
+  if (!user) {
+    isNewUser = true;
+    user = {
+      id: supaUser.id,
+      role: roleRequested,
+      fullName: metaName || (email ? email.split('@')[0] : 'TrimGo Customer'),
+      phone,
+      email,
+      phoneVerified: Boolean(supaUser.phone_confirmed_at),
+      isActive: true,
+      mfaEnabled: false,
+      lastLoginAt: now,
+      createdAt: now,
+      updatedAt: now
+    };
+    db.users.push(user);
+  } else {
+    if (user.role === 'admin') {
+      throw httpError(403, 'Admin accounts must sign in with email, password, and 2FA.', 'ADMIN_EMAIL_OTP_BLOCKED');
+    }
+    if (email && !user.email) user.email = email;
+    if (phone && !user.phone) user.phone = phone;
+    if (supaUser.phone_confirmed_at) user.phoneVerified = true;
+    user.lastLoginAt = now;
+    user.updatedAt = now;
+  }
+
+  let barberProfile = null;
+  if (user.role === 'barber') {
+    barberProfile = getBarberByUserId(db, user.id);
+    if (!barberProfile) {
+      barberProfile = {
+        id: crypto.randomUUID(),
+        userId: user.id,
+        displayName: user.fullName,
+        bio: '',
+        specialty: 'Haircut & Grooming',
+        experienceYears: 0,
+        serviceArea: 'White Town',
+        city: 'Puducherry',
+        distanceKm: 1.5,
+        baseLat: 11.9338,
+        baseLng: 79.8350,
+        serviceRadiusKm: 8,
+        profilePhotoUrl: null,
+        initials: String(user.fullName || 'NB').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
+        languages: ['English', 'Tamil'],
+        verificationStatus: 'pending',
+        rejectionReason: null,
+        hygienePledgeVersion: null,
+        hygienePledgeAcceptedAt: null,
+        approvedBy: null,
+        approvedAt: null,
+        isOnline: false,
+        isActive: true,
+        commissionOverridePct: null,
+        ratingAvg: 0,
+        reviewCount: 0,
+        completedJobsCount: 0
+      };
+      db.barbers.push(barberProfile);
+    }
+  }
+
+  saveDb(db);
+  // Upsert exact row in public.users (auth.users already exists via Supabase Auth!)
+  sbSync.syncUserUpsert(user);
+  if (barberProfile) sbSync.syncBarberUpsert(barberProfile);
+
+  const token = issueUserToken(user, { mfaVerified: false });
+  return {
+    token,
+    isNewUser,
+    authProvider: 'supabase_email_otp',
+    supabaseUserId: supaUser.id,
     user: publicUserView(user),
     barberProfile
   };
@@ -564,6 +842,7 @@ function googleSignIn(body) {
     db.users.push(user);
     saveDb(db);
   }
+  sbSync.syncUserUpsert(user);
   const token = issueUserToken(user, { mfaVerified: false });
   return { token, user: publicUserView(user), provider: 'google' };
 }
@@ -622,6 +901,7 @@ function updateProfile(authUser, body) {
   }
   u.updatedAt = new Date().toISOString();
   saveDb(db);
+  sbSync.syncUserUpsert(u);
   return { user: publicUserView(u) };
 }
 
@@ -654,6 +934,8 @@ function deleteAccount(authUser) {
     b.bio = null;
   }
   saveDb(db);
+  if (u) sbSync.syncUserUpsert(u);
+  if (b) sbSync.syncBarberUpsert(b);
   return { deleted: true };
 }
 
@@ -1285,6 +1567,8 @@ function uploadBarberDocument(authUser, body) {
   );
   db.verificationDocuments.unshift(doc);
   saveDb(db);
+  sbSync.syncBarberUpsert(barber);
+  sbSync.syncVerificationDocUpsert(doc);
   return { document: { ...doc, storagePath: undefined }, verificationStatus: barber.verificationStatus };
 }
 
@@ -1846,8 +2130,11 @@ module.exports = {
   httpError,
   getHealth,
   getBootstrap,
+  registerWithPassword,
+  loginWithPassword,
   sendOtp,
   verifyOtp,
+  exchangeSupabaseSession,
   googleSignIn,
   adminLoginStep1,
   adminVerify2fa,

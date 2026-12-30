@@ -92,6 +92,85 @@ async function uploadToPrivateBucket(bucket, objectPath, buffer, contentType = '
   return { bucket, path: objectPath };
 }
 
+// Create (or confirm existing) user in Supabase Auth (auth.users) so public.users FK always succeeds
+async function ensureAuthUser({ id, phone, email, fullName }) {
+  if (!isConfigured()) return null;
+  const base = process.env.SUPABASE_URL.replace(/\/+$/, '');
+  const payload = {
+    id,
+    ...(phone ? { phone, phone_confirm: true } : {}),
+    ...(email ? { email, email_confirm: true } : {}),
+    user_metadata: { full_name: fullName || 'TrimGo User' }
+  };
+  const res = await fetch(`${base}/auth/v1/admin/users`, {
+    method: 'POST',
+    headers: getHeaders(),
+    body: JSON.stringify(payload)
+  });
+  if (res.ok) return res.json();
+  const txt = await res.text();
+  // 422 / already exists -> treat as idempotent if same user was created earlier
+  if (res.status === 422 || /already been registered|already exists|duplicate/i.test(txt)) {
+    return { alreadyExists: true, id };
+  }
+  throw new Error(`Supabase Auth admin create failed (${res.status}): ${txt}`);
+}
+
+async function deleteAuthUser(userId) {
+  if (!isConfigured()) return null;
+  const base = process.env.SUPABASE_URL.replace(/\/+$/, '');
+  const res = await fetch(`${base}/auth/v1/admin/users/${encodeURIComponent(userId)}`, {
+    method: 'DELETE',
+    headers: getHeaders()
+  });
+  if (res.ok || res.status === 404) return { deleted: true };
+  throw new Error(`Supabase Auth admin delete failed (${res.status}): ${await res.text()}`);
+}
+
+// Server-side verify a real Supabase Auth user JWT (access_token)
+async function getAuthUserFromToken(accessToken) {
+  if (!isConfigured()) throw new Error('Supabase is not configured on this server.');
+  if (!accessToken || typeof accessToken !== 'string') throw new Error('Missing Supabase access token.');
+  const base = process.env.SUPABASE_URL.replace(/\/+$/, '');
+  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const res = await fetch(`${base}/auth/v1/user`, {
+    headers: {
+      apikey: anonKey,
+      Authorization: `Bearer ${accessToken}`
+    }
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    const err = new Error(`Invalid or expired Supabase session (${res.status}): ${errText}`);
+    err.status = 401;
+    throw err;
+  }
+  return res.json();
+}
+
+function getPublicConfig() {
+  const url = process.env.SUPABASE_URL || '';
+  const anonKey = process.env.SUPABASE_ANON_KEY || '';
+  const ready = Boolean(url.startsWith('https://') && !url.includes('your-project') && anonKey && !anonKey.includes('your-anon'));
+  return {
+    supabaseConfigured: ready,
+    supabaseUrl: ready ? url.replace(/\/+$/, '') : '',
+    supabaseAnonKey: ready ? anonKey : '',
+    emailOtpEnabled: ready
+  };
+}
+
+async function del(table, filterQuery) {
+  if (!isConfigured()) return null;
+  const base = process.env.SUPABASE_URL.replace(/\/+$/, '');
+  const res = await fetch(`${base}/rest/v1/${encodeURIComponent(table)}?${filterQuery}`, {
+    method: 'DELETE',
+    headers: getHeaders()
+  });
+  if (!res.ok) throw new Error(`Supabase DELETE ${table} failed (${res.status}): ${await res.text()}`);
+  return { ok: true };
+}
+
 function getIntegrationStatus() {
   const rzKey = process.env.RAZORPAY_KEY_ID || '';
   const mapsKey = process.env.GOOGLE_MAPS_API_KEY || '';
@@ -121,6 +200,11 @@ module.exports = {
   insert,
   upsert,
   patch,
+  del,
   uploadToPrivateBucket,
+  ensureAuthUser,
+  deleteAuthUser,
+  getAuthUserFromToken,
+  getPublicConfig,
   getIntegrationStatus
 };
