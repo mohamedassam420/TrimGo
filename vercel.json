@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/", "destination": "/web/login.html" },
+    { "source": "/login", "destination": "/web/login.html" },
+    { "source": "/login/", "destination": "/web/login.html" },
+    { "source": "/home", "destination": "/web/index.html" },
+    { "source": "/home/", "destination": "/web/index.html" },
+    { "source": "/app", "destination": "/web/index.html" },
+    { "source": "/barber", "destination": "/web/barber.html" },
+    { "source": "/barber/", "destination": "/web/barber.html" },
+    { "source": "/admin", "destination": "/web/admin.html" },
+    { "source": "/admin/", "destination": "/web/admin.html" },
+    { "source": "/designs", "destination": "/docs/designs/index.html" },
+    { "source": "/designs/", "destination": "/docs/designs/index.html" },
+    { "source": "/assets/(.*)", "destination": "/web/assets/$1" },
+    { "source": "/api.js", "destination": "/web/api.js" },
+    { "source": "/app.js", "destination": "/web/app.js" },
+    { "source": "/data.js", "destination": "/web/data.js" },
+    { "source": "/login.js", "destination": "/web/login.js" },
+    { "source": "/scene3d.js", "destination": "/web/scene3d.js" },
+    { "source": "/chatbot.js", "destination": "/web/chatbot.js" },
+    { "source": "/styles.css", "destination": "/web/styles.css" },
+    { "source": "/stitch_trimgo_grooming_platform_design/(.*)", "destination": "/docs/designs/stitch_trimgo_grooming_platform_design/$1" },
+    { "source": "/stitch_trimgo_barber_booking_platform/(.*)", "destination": "/docs/designs/stitch_trimgo_barber_booking_platform/$1" }
+  ]
+}

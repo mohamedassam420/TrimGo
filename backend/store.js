@@ -2,7 +2,11 @@ const fs = require('fs');
 const path = require('path');
 const { hashPassword } = require('./crypto');
 
-const DATA_DIR = path.join(__dirname, '.data');
+// On Vercel / serverless platforms, __dirname is read-only; use /tmp for ephemeral local cache
+// while real persistence lives in Supabase PostgreSQL via supabase_sync.js.
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'trimgo-data')
+  : path.join(__dirname, '.data');
 const DB_FILE = path.join(DATA_DIR, 'trimgo_db.json');
 const VAULT_DIR = path.join(DATA_DIR, 'vault', 'verification-docs');
 const EVIDENCE_DIR = path.join(DATA_DIR, 'vault', 'complaint-evidence');
